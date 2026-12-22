@@ -750,44 +750,158 @@
       gap: 0.75rem;
     }
 
-    /* Hero Canvas Stage for Consultant Network */
+    /* Hero 4-Step Consultant Representation Flow */
     .hero-consultant-canvas-wrap {
       position: relative;
+      container-type: inline-size;
       width: 100%;
-      height: 380px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
+      gap: 1.15rem;
+      padding: 1.35rem 1.35rem 1.05rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(204, 251, 241, 0.72) 0%, rgba(240, 253, 250, 0.36) 38%, rgba(255, 255, 255, 0) 70%),
+        #FFFFFF;
+      border: 1px solid #ccfbf1;
+      border-radius: 12px;
       box-shadow: var(--shadow-card);
       margin-top: 1.75rem;
       overflow: hidden;
     }
 
-    #consultantHeroCanvas {
+    .con-flow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+      font-family: var(--tech-font);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .con-flow-stage {
+      position: relative;
+      width: 100%;
+      padding: 0.25rem 0;
+    }
+
+    .con-flow-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .con-flow-line {
+      stroke: #99f6e4;
+      stroke-width: 2;
+      stroke-dasharray: 5 5;
+      vector-effect: non-scaling-stroke;
+      transition: stroke 0.2s var(--ease-bounce);
+    }
+
+    .con-flow-stage:has(.con-step-card:hover) .con-flow-line {
+      stroke: #0f766e;
+    }
+
+    .con-flow-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      width: 100%;
+    }
+
+    .con-step-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      padding: 0.95rem 0.9rem;
+      background: #FFFFFF;
+      border: 1px solid #ccfbf1;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s var(--ease-bounce), border-color 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+      min-width: 0;
+    }
+
+    .con-step-card:hover {
+      transform: translateY(-2px);
+      border-color: #0f766e;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.12);
+    }
+
+    .con-step-num {
+      font-family: var(--tech-font);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 5px;
+      padding: 0.14rem 0.44rem;
+      align-self: flex-start;
+      line-height: 1.25;
+    }
+
+    .con-step-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .con-step-desc {
+      font-size: 0.74rem;
+      color: #475569;
+      line-height: 1.35;
     }
 
     .canvas-hud-overlay {
-      position: absolute;
-      bottom: 1rem;
-      left: 1.25rem;
       font-family: var(--tech-font);
-      font-size: 0.72rem;
-      color: var(--secondary-text);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      border: 1px solid var(--surface-border-light);
-      display: flex;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid #ccfbf1;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    @container (max-width: 660px) {
+      .con-flow-svg { display: none; }
+      .con-flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-consultant-canvas-wrap { padding: 1rem; gap: 0.85rem; }
+      .con-flow-svg { display: none; }
+      .con-flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+      .con-step-card { padding: 0.78rem 0.8rem; }
+      .con-step-title { font-size: 0.83rem; }
+      .canvas-hud-overlay { white-space: normal; border-radius: 8px; }
+    }
+
+    @media (max-width: 440px) {
+      .con-flow-grid { grid-template-columns: 1fr; }
     }
 
     /* Narrative Boxquote */
@@ -1527,12 +1641,41 @@
           <a href="us-it-bench-sales.html" class="btn btn-secondary">Explore Bench Sales</a>
         </div>
 
-        <!-- Interactive Consultant Profile Node Network Canvas -->
-        <div class="hero-consultant-canvas-wrap">
-          <canvas id="consultantHeroCanvas" aria-label="Digital consultant profile node network canvas"></canvas>
+        <!-- 4-Step Consultant Representation Flow -->
+        <div class="hero-consultant-canvas-wrap" aria-label="4-step consultant representation flow">
+          <div class="con-flow-pill">TRANSPARENT BENCH REPRESENTATION &bull; 4 STAGES</div>
+
+          <div class="con-flow-stage">
+            <svg class="con-flow-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+              <line class="con-flow-line" x1="12" y1="5" x2="88" y2="5"></line>
+            </svg>
+            <div class="con-flow-grid">
+              <div class="con-step-card">
+                <span class="con-step-num">STEP 01</span>
+                <div class="con-step-title">Profile Audit</div>
+                <div class="con-step-desc">Skills, narrative &amp; positioning check</div>
+              </div>
+              <div class="con-step-card">
+                <span class="con-step-num">STEP 02</span>
+                <div class="con-step-title">Tier-1 Submittal</div>
+                <div class="con-step-desc">Direct prime vendor outreach</div>
+              </div>
+              <div class="con-step-card">
+                <span class="con-step-num">STEP 03</span>
+                <div class="con-step-title">Interview Prep</div>
+                <div class="con-step-desc">Client brief &amp; technical readiness</div>
+              </div>
+              <div class="con-step-card">
+                <span class="con-step-num">STEP 04</span>
+                <div class="con-step-title">SOW &amp; Onboard</div>
+                <div class="con-step-desc">Clear rate terms &amp; start support</div>
+              </div>
+            </div>
+          </div>
+
           <div class="canvas-hud-overlay">
             <span class="pulse-dot-teal"></span>
-            <span>CONSULTANT PROFILE MESH: <strong style="color: var(--accent-teal);">ACTIVE</strong> &bull; DIRECT TIER-1 PRIME VENDOR CHANNELS</span>
+            <span>CONSULTANT PROFILE MESH: <strong style="color: #0f766e;">ACTIVE</strong> &bull; DIRECT TIER-1 PRIME VENDOR CHANNELS</span>
           </div>
         </div>
       </section>
@@ -2105,6 +2248,10 @@
           </select>
         </div>
         <div class="form-group">
+          <label class="form-label" for="rateRelocationPref">Target Rate &amp; Relocation / Remote Preference <span style="color: var(--muted-text); font-weight: 500;">(Optional)</span></label>
+          <input class="form-input" type="text" id="rateRelocationPref" placeholder="e.g. $75/hr C2C • Remote or Open to Relocate (TX, NJ)">
+        </div>
+        <div class="form-group">
           <label class="form-label">Brief Profile Summary &amp; Availability</label>
           <textarea class="form-textarea" id="profileSummary" rows="3" required placeholder="Years of experience, preferred contract types (C2C, W-2), location preferences, notice period..."></textarea>
         </div>
@@ -2349,84 +2496,7 @@
         }, { passive: true });
       }
 
-      // 2. Interactive Hero Consultant Canvas (Theme-Optimized to Light System)
-      (function initConsultantHeroCanvas() {
-        const canvas = document.getElementById('consultantHeroCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let angle = 0;
-
-        function resize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          width = canvas.width = rect.width;
-          height = canvas.height = rect.height;
-        }
-
-        const nodes = [
-          { label: 'SKILLS', offset: 0 },
-          { label: 'EXPERIENCE', offset: (2 * Math.PI) / 7 },
-          { label: 'PROJECTS', offset: (4 * Math.PI) / 7 },
-          { label: 'LOCATION', offset: (6 * Math.PI) / 7 },
-          { label: 'AVAILABILITY', offset: (8 * Math.PI) / 7 },
-          { label: 'WORK AUTH', offset: (10 * Math.PI) / 7 },
-          { label: 'OPPORTUNITIES', offset: (12 * Math.PI) / 7 }
-        ];
-
-        function render() {
-          ctx.clearRect(0, 0, width, height);
-
-          const cx = width / 2;
-          const cy = height / 2;
-          const radius = Math.min(width, height) * 0.38;
-
-          // Central Profile Hub
-          ctx.beginPath();
-          ctx.arc(cx, cy, 30, 0, Math.PI * 2);
-          ctx.fillStyle = '#168C87';
-          ctx.fill();
-
-          ctx.font = '700 10px Space Grotesk, monospace';
-          ctx.fillStyle = '#FFFFFF';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('CONSULTANT', cx, cy - 6);
-          ctx.fillText('PROFILE', cx, cy + 8);
-
-          // Connected Nodes
-          nodes.forEach(node => {
-            const rad = node.offset + angle;
-            const nx = cx + Math.cos(rad) * radius;
-            const ny = cy + Math.sin(rad) * radius;
-
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.lineTo(nx, ny);
-            ctx.strokeStyle = 'rgba(22, 140, 135, 0.22)';
-            ctx.lineWidth = 1.2;
-            ctx.setLineDash([4, 4]);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            ctx.beginPath();
-            ctx.arc(nx, ny, 14, 0, Math.PI * 2);
-            ctx.fillStyle = '#315FCE';
-            ctx.fill();
-
-            ctx.font = '700 9.5px Space Grotesk, monospace';
-            ctx.fillStyle = '#17253B';
-            const labelY = ny > cy ? ny + 20 : ny - 20;
-            ctx.fillText(node.label, nx, labelY);
-          });
-
-          angle += 0.002;
-          requestAnimationFrame(render);
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        render();
-      })();
+      // 2. Hero 4-Step Representation Flow uses pure HTML/CSS/inline SVG (no canvas script needed)
 
       // 3. FAQ Accordion Interaction
       const faqItems = document.querySelectorAll('.faq-item');

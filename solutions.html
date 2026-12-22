@@ -743,44 +743,193 @@
       gap: 0.85rem;
     }
 
-    /* Hero Canvas Stage for Audience Ecosystem */
+    /* Hero 3-Audience Connected Cards */
     .hero-solutions-canvas-wrap {
       position: relative;
+      container-type: inline-size;
       width: 100%;
-      height: 380px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
+      gap: 1.1rem;
+      padding: 1.35rem 1.4rem 1.05rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(219, 234, 254, 0.72) 0%, rgba(239, 246, 255, 0.34) 38%, rgba(255, 255, 255, 0) 70%),
+        #FFFFFF;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
       box-shadow: var(--shadow-card);
       margin-top: 1.75rem;
       overflow: hidden;
     }
 
-    #solutionsEcosystemCanvas {
+    .sol-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-family: var(--tech-font);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+
+    .sol-stage {
+      position: relative;
+      width: 100%;
+      padding: 0.25rem 0;
+    }
+
+    .sol-connector-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .canvas-hud-overlay {
-      position: absolute;
-      bottom: 1rem;
-      left: 1.25rem;
-      font-family: var(--tech-font);
-      font-size: 0.72rem;
-      color: var(--secondary-text);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      border: 1px solid var(--surface-border-light);
+    .sol-connector-line {
+      stroke: #bfdbfe;
+      stroke-width: 2;
+      stroke-dasharray: 5 5;
+      vector-effect: non-scaling-stroke;
+      transition: stroke 0.2s var(--ease-bounce);
+    }
+
+    .sol-stage:has(.sol-aud-card:hover) .sol-connector-line {
+      stroke: #2563eb;
+    }
+
+    .sol-aud-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+      width: 100%;
+    }
+
+    .sol-aud-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      padding: 1.05rem 1.05rem 0.95rem;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--strong-text);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s var(--ease-bounce), border-color 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+      min-width: 0;
+    }
+
+    .sol-aud-card:hover,
+    .sol-aud-card:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .sol-aud-card.biz:hover { border-color: #2563eb; box-shadow: 0 10px 22px rgba(29, 78, 216, 0.13); }
+    .sol-aud-card.con:hover { border-color: #0f766e; box-shadow: 0 10px 22px rgba(15, 118, 110, 0.13); }
+    .sol-aud-card.pro:hover { border-color: #4f46e5; box-shadow: 0 10px 22px rgba(79, 70, 229, 0.13); }
+
+    .sol-aud-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.5rem;
+    }
+
+    .sol-aud-badge {
+      font-family: var(--tech-font);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border-radius: 5px;
+      padding: 0.14rem 0.44rem;
+      line-height: 1.3;
+    }
+
+    .sol-aud-card.biz .sol-aud-badge { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .sol-aud-card.con .sol-aud-badge { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .sol-aud-card.pro .sol-aud-badge { background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; }
+
+    .sol-aud-arrow {
+      color: #94a3b8;
+      transition: transform 0.2s var(--ease-bounce), color 0.2s var(--ease-bounce);
+      flex-shrink: 0;
+    }
+
+    .sol-aud-card:hover .sol-aud-arrow { transform: translate(2px, -1px); }
+    .sol-aud-card.biz:hover .sol-aud-arrow { color: #1d4ed8; }
+    .sol-aud-card.con:hover .sol-aud-arrow { color: #0f766e; }
+    .sol-aud-card.pro:hover .sol-aud-arrow { color: #4f46e5; }
+
+    .sol-aud-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-top: 0.12rem;
+    }
+
+    .sol-aud-desc {
+      font-size: 0.76rem;
+      color: #475569;
+      line-height: 1.38;
+    }
+
+    .sol-aud-link {
+      font-family: var(--tech-font);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-top: auto;
+      padding-top: 0.35rem;
+    }
+
+    .sol-aud-card.biz .sol-aud-link { color: #1d4ed8; }
+    .sol-aud-card.con .sol-aud-link { color: #0f766e; }
+    .sol-aud-card.pro .sol-aud-link { color: #4f46e5; }
+
+    .canvas-hud-overlay {
+      font-family: var(--tech-font);
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid #dbeafe;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    @container (max-width: 580px) {
+      .sol-connector-svg { display: none; }
+      .sol-aud-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+    }
+
+    @media (max-width: 768px) {
+      .sol-connector-svg { display: none; }
+      .sol-aud-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-solutions-canvas-wrap { padding: 1rem; gap: 0.85rem; }
+      .sol-aud-card { padding: 0.88rem 0.9rem; }
+      .canvas-hud-overlay { white-space: normal; border-radius: 8px; }
     }
 
     /* Narrative Focus Quote */
@@ -1487,12 +1636,50 @@
           <a href="contact.html" class="btn btn-secondary">Direct Channel</a>
         </div>
 
-        <!-- Interactive Audience Triad Canvas Visualizer -->
-        <div class="hero-solutions-canvas-wrap">
-          <canvas id="solutionsEcosystemCanvas" aria-label="Interactive three-node audience ecosystem canvas"></canvas>
+        <!-- 3-Audience Connected Pathway Hub -->
+        <div class="hero-solutions-canvas-wrap" aria-label="Three connected TJR Tech audience solutions">
+          <div class="sol-top-pill">TJR TECH &bull; UNIFIED SOLUTION PATHWAYS</div>
+
+          <div class="sol-stage">
+            <svg class="sol-connector-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+              <line class="sol-connector-line" x1="16" y1="5" x2="84" y2="5"></line>
+            </svg>
+            <div class="sol-aud-grid">
+              <a class="sol-aud-card biz" href="for-businesses.html">
+                <div class="sol-aud-top">
+                  <span class="sol-aud-badge">01 // ENTERPRISE</span>
+                  <svg class="sol-aud-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </div>
+                <div class="sol-aud-title">For Businesses</div>
+                <div class="sol-aud-desc">Staffing, custom web platforms &amp; brand media delivery.</div>
+                <span class="sol-aud-link">Explore Pathway &rarr;</span>
+              </a>
+
+              <a class="sol-aud-card con" href="for-consultants.html">
+                <div class="sol-aud-top">
+                  <span class="sol-aud-badge">02 // TALENT</span>
+                  <svg class="sol-aud-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </div>
+                <div class="sol-aud-title">For Consultants</div>
+                <div class="sol-aud-desc">Transparent bench representation &amp; prime vendor reach.</div>
+                <span class="sol-aud-link">Explore Pathway &rarr;</span>
+              </a>
+
+              <a class="sol-aud-card pro" href="for-professionals.html">
+                <div class="sol-aud-top">
+                  <span class="sol-aud-badge">03 // IDENTITY</span>
+                  <svg class="sol-aud-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </div>
+                <div class="sol-aud-title">For Professionals</div>
+                <div class="sol-aud-desc">Bespoke executive portfolios &amp; personal web platforms.</div>
+                <span class="sol-aud-link">Explore Pathway &rarr;</span>
+              </a>
+            </div>
+          </div>
+
           <div class="canvas-hud-overlay">
             <span class="pulse-dot"></span>
-            <span>ECOSYSTEM NODES: <strong style="color: var(--brand-blue);">3 AUDIENCES SYNCHRONIZED</strong> &bull; ENTERPRISE &bull; TALENT &bull; IDENTITY</span>
+            <span>ECOSYSTEM NODES: <strong style="color: #1d4ed8;">3 AUDIENCES SYNCHRONIZED</strong> &bull; ENTERPRISE &bull; TALENT &bull; IDENTITY</span>
           </div>
         </div>
       </section>
@@ -2204,82 +2391,7 @@
         }, { passive: true });
       }
 
-      // 2. Interactive Hero Audience Triad Canvas (Theme-Optimized to Light System)
-      (function initSolutionsEcosystemCanvas() {
-        const canvas = document.getElementById('solutionsEcosystemCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let angle = 0;
-
-        function resize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          width = canvas.width = rect.width;
-          height = canvas.height = rect.height;
-        }
-
-        function render() {
-          ctx.clearRect(0, 0, width, height);
-
-          const cx = width / 2;
-          const cy = height / 2;
-          const radius = Math.min(width, height) * 0.36;
-
-          // Central Hub
-          ctx.beginPath();
-          ctx.arc(cx, cy, 26, 0, Math.PI * 2);
-          ctx.fillStyle = '#315FCE';
-          ctx.fill();
-
-          ctx.font = '700 10.5px Space Grotesk, monospace';
-          ctx.fillStyle = '#FFFFFF';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('TJR TECH', cx, cy);
-
-          // Three Nodes
-          const nodes = [
-            { label: 'BUSINESSES', offset: 0, color: '#315FCE' },
-            { label: 'CONSULTANTS', offset: (2 * Math.PI) / 3, color: '#168C87' },
-            { label: 'PROFESSIONALS', offset: (4 * Math.PI) / 3, color: '#7766C8' }
-          ];
-
-          nodes.forEach(node => {
-            const rad = node.offset + angle;
-            const nx = cx + Math.cos(rad) * radius;
-            const ny = cy + Math.sin(rad) * radius;
-
-            // Connecting line
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.lineTo(nx, ny);
-            ctx.strokeStyle = 'rgba(49, 95, 206, 0.22)';
-            ctx.setLineDash([4, 4]);
-            ctx.lineWidth = 1.2;
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            // Satellite node
-            ctx.beginPath();
-            ctx.arc(nx, ny, 14, 0, Math.PI * 2);
-            ctx.fillStyle = node.color;
-            ctx.fill();
-
-            // Label
-            ctx.font = '700 9.5px Space Grotesk, monospace';
-            ctx.fillStyle = '#17253B';
-            const labelY = ny > cy ? ny + 22 : ny - 22;
-            ctx.fillText(node.label, nx, labelY);
-          });
-
-          angle += 0.002;
-          requestAnimationFrame(render);
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        render();
-      })();
+      // 2. Hero 3-Audience Hub uses pure HTML/CSS/inline SVG (no canvas script needed)
 
       // 3. Triad Canvas Connectors
       (function initTriadCanvas() {

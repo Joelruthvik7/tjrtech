@@ -745,44 +745,218 @@
       gap: 1rem;
     }
 
-    /* Hero Canvas Stage for Professional Identity */
+    /* Hero Mini-Browser Executive Portfolio Mockup */
     .hero-pro-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 380px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
+      gap: 0.95rem;
+      padding: 1.25rem 1.35rem 1.05rem;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(224, 231, 255, 0.72) 0%, rgba(238, 242, 255, 0.36) 38%, rgba(255, 255, 255, 0) 70%),
+        #FFFFFF;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
       box-shadow: var(--shadow-card);
       margin-top: 1.75rem;
       overflow: hidden;
     }
 
-    #proHeroCanvas {
-      position: absolute;
-      inset: 0;
+    .pro-browser-frame {
       width: 100%;
-      height: 100%;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .pro-browser-chrome {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.85rem;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pro-browser-dots {
+      display: inline-flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .pro-browser-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+    .pro-browser-dots span:nth-child(1) { background: #fca5a5; }
+    .pro-browser-dots span:nth-child(2) { background: #fcd34d; }
+    .pro-browser-dots span:nth-child(3) { background: #86efac; }
+
+    .pro-browser-url {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--tech-font);
+      font-size: 0.68rem;
+      color: #64748b;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 0.2rem 0.55rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pro-browser-body {
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .pro-profile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .pro-profile-id {
+      display: flex;
+      align-items: center;
+      gap: 0.78rem;
+      min-width: 0;
+    }
+
+    .pro-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--tech-font);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24);
+    }
+
+    .pro-profile-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .pro-profile-role {
+      font-size: 0.76rem;
+      color: #4f46e5;
+      font-weight: 600;
+      margin-top: 0.1rem;
+    }
+
+    .pro-contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 7px;
+      background: #4f46e5;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .pro-contact-pill:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+    }
+
+    .pro-case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .pro-case-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.78rem 0.88rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+      min-width: 0;
+    }
+
+    .pro-case-card:hover {
+      border-color: #6366f1;
+      background: #eef2ff;
+      transform: translateY(-2px);
+    }
+
+    .pro-case-tag {
+      font-family: var(--tech-font);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #4f46e5;
+      text-transform: uppercase;
+    }
+
+    .pro-case-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .pro-case-meta {
+      font-size: 0.72rem;
+      color: #475569;
+      line-height: 1.3;
     }
 
     .canvas-hud-overlay {
-      position: absolute;
-      bottom: 1rem;
-      left: 1.25rem;
+      align-self: center;
       font-family: var(--tech-font);
-      font-size: 0.72rem;
-      color: var(--secondary-text);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      border: 1px solid var(--surface-border-light);
-      display: flex;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero-pro-canvas-wrap { padding: 0.95rem; gap: 0.8rem; }
+      .pro-browser-body { padding: 0.9rem; gap: 0.8rem; }
+      .pro-case-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+      .pro-contact-pill { width: 100%; justify-content: center; }
+      .canvas-hud-overlay { white-space: normal; border-radius: 8px; }
     }
 
     /* Narrative Focus Boxquote */
@@ -1530,12 +1704,44 @@
           <a href="web-development.html" class="btn btn-secondary">Explore Web Stacks</a>
         </div>
 
-        <!-- Interactive Professional Identity Node Interface Canvas -->
-        <div class="hero-pro-canvas-wrap">
-          <canvas id="proHeroCanvas" aria-label="Futuristic digital professional profile node interface"></canvas>
+        <!-- Mini-Browser Executive Portfolio Mockup -->
+        <div class="hero-pro-canvas-wrap" aria-label="Sample Executive Portfolio mini-browser preview">
+          <div class="pro-browser-frame">
+            <div class="pro-browser-chrome">
+              <div class="pro-browser-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="pro-browser-url">https://ananya-rao.com/executive-portfolio</div>
+            </div>
+            <div class="pro-browser-body">
+              <div class="pro-profile-header">
+                <div class="pro-profile-id">
+                  <div class="pro-avatar" aria-hidden="true">AR</div>
+                  <div>
+                    <div class="pro-profile-name">Ananya Rao</div>
+                    <div class="pro-profile-role">Principal Cloud Architect &amp; Engineering Advisor</div>
+                  </div>
+                </div>
+                <button type="button" class="pro-contact-pill" onclick="openProModal()" style="border: none; cursor: pointer;">Contact &rarr;</button>
+              </div>
+              <div class="pro-case-grid">
+                <div class="pro-case-card">
+                  <span class="pro-case-tag">Case Study 01</span>
+                  <div class="pro-case-title">Multi-Region Platform Migration</div>
+                  <div class="pro-case-meta">Architecture diagrams, rollout roadmap &amp; reliability outcomes.</div>
+                </div>
+                <div class="pro-case-card">
+                  <span class="pro-case-tag">Case Study 02</span>
+                  <div class="pro-case-title">Enterprise Design System</div>
+                  <div class="pro-case-meta">Cross-team component library, tokens &amp; accessibility standards.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="canvas-hud-overlay">
             <span class="pulse-dot-violet"></span>
-            <span>IDENTITY ARCHITECTURE: <strong style="color: var(--accent-violet);">ONLINE</strong> &bull; BESPOKE PORTFOLIO &amp; ARTIFACT SHOWCASE</span>
+            <span>IDENTITY ARCHITECTURE: <strong style="color: #4f46e5;">ONLINE</strong> &bull; BESPOKE PORTFOLIO &amp; ARTIFACT SHOWCASE</span>
           </div>
         </div>
       </section>
@@ -1572,7 +1778,7 @@
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.75rem; background: var(--app-bg); border-radius: 6px;">
               <span>Interaction Speed</span>
-              <strong style="color: var(--active-green);">&lt; 100ms Hydration Latency</strong>
+              <strong style="color: var(--active-green);">Fast Core Web Vitals</strong>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.75rem; background: var(--app-bg); border-radius: 6px;">
               <span>Case Study Proofs</span>
@@ -2029,8 +2235,8 @@
                 <span id="spec-2">Next.js &amp; Responsive</span>
               </li>
               <li class="panel-spec-row">
-                <span>Latency</span>
-                <span id="spec-3">&lt; 100ms Hydration</span>
+                <span>Performance</span>
+                <span id="spec-3">Fast Core Web Vitals</span>
               </li>
             </ul>
           </div>
@@ -2129,7 +2335,7 @@
           specs: [
             { k: 'Deliverable', v: 'Custom Portfolio Site' },
             { k: 'Architecture', v: 'Next.js & Responsive' },
-            { k: 'Latency', v: '< 100ms Hydration' }
+            { k: 'Performance', v: 'Fast Core Web Vitals' }
           ],
           chips: ['Executive Portfolios', 'Personal Platforms', 'Case Study Design', 'Domain Integration']
         },
@@ -2371,85 +2577,7 @@
         }, { passive: true });
       }
 
-      // 2. Interactive Hero Professional Profile Node Canvas
-      (function initProHeroCanvas() {
-        const canvas = document.getElementById('proHeroCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let angle = 0;
-
-        function resize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          width = canvas.width = rect.width;
-          height = canvas.height = rect.height;
-        }
-
-        const nodes = [
-          { label: 'EXPERIENCE', offset: 0 },
-          { label: 'SKILLS', offset: (2 * Math.PI) / 8 },
-          { label: 'PROJECTS', offset: (4 * Math.PI) / 8 },
-          { label: 'ACHIEVEMENTS', offset: (6 * Math.PI) / 8 },
-          { label: 'EDUCATION', offset: (8 * Math.PI) / 8 },
-          { label: 'CERTIFICATIONS', offset: (10 * Math.PI) / 8 },
-          { label: 'PORTFOLIO', offset: (12 * Math.PI) / 8 },
-          { label: 'CONTACT', offset: (14 * Math.PI) / 8 }
-        ];
-
-        function render() {
-          ctx.clearRect(0, 0, width, height);
-
-          const cx = width / 2;
-          const cy = height / 2;
-          const radius = Math.min(width, height) * 0.38;
-
-          // Central Profile Core
-          ctx.beginPath();
-          ctx.arc(cx, cy, 30, 0, Math.PI * 2);
-          ctx.fillStyle = '#7766C8';
-          ctx.fill();
-
-          ctx.font = '700 9.5px Space Grotesk, monospace';
-          ctx.fillStyle = '#FFFFFF';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('PROFESSIONAL', cx, cy - 6);
-          ctx.fillText('IDENTITY', cx, cy + 8);
-
-          // Connected Attribute Nodes
-          nodes.forEach(node => {
-            const rad = node.offset + angle;
-            const nx = cx + Math.cos(rad) * radius;
-            const ny = cy + Math.sin(rad) * radius;
-
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.lineTo(nx, ny);
-            ctx.strokeStyle = 'rgba(119, 102, 200, 0.22)';
-            ctx.lineWidth = 1.2;
-            ctx.setLineDash([4, 4]);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            ctx.beginPath();
-            ctx.arc(nx, ny, 14, 0, Math.PI * 2);
-            ctx.fillStyle = '#315FCE';
-            ctx.fill();
-
-            ctx.font = '700 9px Space Grotesk, monospace';
-            ctx.fillStyle = '#17253B';
-            const labelY = ny > cy ? ny + 20 : ny - 20;
-            ctx.fillText(node.label, nx, labelY);
-          });
-
-          angle += 0.002;
-          requestAnimationFrame(render);
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        render();
-      })();
+      // 2. Hero Mini-Browser Preview uses pure HTML/CSS (no canvas script needed)
 
       // 3. FAQ Accordion Interaction
       const faqItems = document.querySelectorAll('.faq-item');
