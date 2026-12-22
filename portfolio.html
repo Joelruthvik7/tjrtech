@@ -914,45 +914,202 @@
       line-height: 1.45;
     }
 
-    /* Interactive Collage Canvas Visualizer */
+    /* Interactive 2x2 Live Showcase Grid */
     .hero-collage-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 380px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
-      box-shadow: var(--shadow-card);
+      flex-direction: column;
+      gap: 0.25rem;
+      background-color: var(--card-bg);
+      background-image:
+        linear-gradient(to right, rgba(215, 224, 236, 0.38) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(215, 224, 236, 0.38) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
       margin-top: 1.75rem;
       overflow: hidden;
     }
 
-    #portfolioHeroCanvas {
-      position: absolute;
-      inset: 0;
+    .portfolio-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 20px;
       width: 100%;
-      height: 100%;
-      cursor: crosshair;
+      min-width: 0;
+    }
+
+    .showcase-mesh-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 1.15rem 1.25rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid var(--card-accent, #1d4ed8);
+      border-left: 3px solid var(--card-accent, #1d4ed8);
+      border-radius: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      min-width: 0;
+    }
+
+    .showcase-mesh-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
+      border-color: var(--card-accent, #1d4ed8);
+    }
+
+    .showcase-mesh-card:focus-visible {
+      outline: 2px solid var(--card-accent, #1d4ed8);
+      outline-offset: 2px;
+    }
+
+    .showcase-mesh-card--blue {
+      --card-accent: #1d4ed8;
+      --card-tint: #eff6ff;
+      --card-tint-border: #bfdbfe;
+    }
+
+    .showcase-mesh-card--indigo {
+      --card-accent: #4f46e5;
+      --card-tint: #eef2ff;
+      --card-tint-border: #c7d2fe;
+    }
+
+    .showcase-mesh-card--orange {
+      --card-accent: #c2410c;
+      --card-tint: #fff7ed;
+      --card-tint-border: #fed7aa;
+    }
+
+    .showcase-mesh-card--emerald {
+      --card-accent: #0f766e;
+      --card-tint: #f0fdfa;
+      --card-tint-border: #99f6e4;
+    }
+
+    .showcase-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .showcase-card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+      line-height: 1.25;
+      margin: 0;
+      overflow-wrap: break-word;
+    }
+
+    .showcase-card-ext {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--card-tint, #eff6ff);
+      border: 1px solid var(--card-tint-border, #bfdbfe);
+      color: var(--card-accent, #1d4ed8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .showcase-mesh-card:hover .showcase-card-ext {
+      transform: translate(1px, -1px);
+    }
+
+    .showcase-card-url {
+      font-family: var(--tech-font);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 0.25rem;
+      overflow-wrap: anywhere;
+    }
+
+    .showcase-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .showcase-card-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      background: var(--card-tint, #eff6ff);
+      border: 1px solid var(--card-tint-border, #bfdbfe);
+      color: var(--card-accent, #1d4ed8);
+      font-family: var(--tech-font);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .showcase-card-visit {
+      font-family: var(--tech-font);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--card-accent, #1d4ed8);
+      white-space: nowrap;
+    }
+
+    .showcase-hud-bar {
+      padding: 0 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
     }
 
     .canvas-hud-overlay {
-      position: absolute;
-      bottom: 1rem;
-      left: 1.25rem;
+      position: static;
       font-family: var(--tech-font);
       font-size: 0.72rem;
       color: var(--secondary-text);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      border: 1px solid var(--surface-border-light);
-      display: flex;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      max-width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .portfolio-showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .showcase-mesh-card {
+        padding: 1rem 1.05rem;
+      }
+
+      .showcase-hud-bar {
+        padding: 0 14px 14px;
+        justify-content: center;
+      }
     }
 
     /* FAQ Accordion */
@@ -1580,12 +1737,79 @@
           <a href="web-development.html" class="btn btn-secondary">Web Services</a>
         </div>
 
-        <!-- Interactive Parallax Collage Visualizer Canvas -->
-        <div class="hero-collage-canvas-wrap">
-          <canvas id="portfolioHeroCanvas" aria-label="Dynamic abstract collage visualizer canvas"></canvas>
-          <div class="canvas-hud-overlay">
-            <span class="pulse-dot"></span>
-            <span>SHOWCASE MESH: <strong style="color: var(--brand-blue);">12 LIVE SITES</strong> &bull; VERIFIED TJR TECH RELEASES</span>
+        <!-- Clean 2x2 Verified Live Showcase Grid -->
+        <div class="hero-collage-canvas-wrap" aria-label="Verified live TJR Tech project showcase">
+          <div class="portfolio-showcase-grid">
+            <a href="https://ventleytech.com/en/" target="_blank" rel="noopener noreferrer" class="showcase-mesh-card showcase-mesh-card--blue">
+              <div>
+                <div class="showcase-card-head">
+                  <h3 class="showcase-card-title">VENTLEY TECH LLC</h3>
+                  <span class="showcase-card-ext" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </span>
+                </div>
+                <div class="showcase-card-url">ventleytech.com/en/</div>
+              </div>
+              <div class="showcase-card-footer">
+                <span class="showcase-card-tag">Enterprise &amp; ATS</span>
+                <span class="showcase-card-visit">Live Site &rarr;</span>
+              </div>
+            </a>
+
+            <a href="https://infronexsoft.com/" target="_blank" rel="noopener noreferrer" class="showcase-mesh-card showcase-mesh-card--indigo">
+              <div>
+                <div class="showcase-card-head">
+                  <h3 class="showcase-card-title">INFRONEX SOFT</h3>
+                  <span class="showcase-card-ext" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </span>
+                </div>
+                <div class="showcase-card-url">infronexsoft.com</div>
+              </div>
+              <div class="showcase-card-footer">
+                <span class="showcase-card-tag">IT Consulting</span>
+                <span class="showcase-card-visit">Live Site &rarr;</span>
+              </div>
+            </a>
+
+            <a href="https://anveshcreations.com/" target="_blank" rel="noopener noreferrer" class="showcase-mesh-card showcase-mesh-card--orange">
+              <div>
+                <div class="showcase-card-head">
+                  <h3 class="showcase-card-title">ANVESH CREATIONS</h3>
+                  <span class="showcase-card-ext" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </span>
+                </div>
+                <div class="showcase-card-url">anveshcreations.com</div>
+              </div>
+              <div class="showcase-card-footer">
+                <span class="showcase-card-tag">Creative Studio</span>
+                <span class="showcase-card-visit">Live Site &rarr;</span>
+              </div>
+            </a>
+
+            <a href="https://joelruthvik.com/" target="_blank" rel="noopener noreferrer" class="showcase-mesh-card showcase-mesh-card--emerald">
+              <div>
+                <div class="showcase-card-head">
+                  <h3 class="showcase-card-title">JOEL RUTHVIK</h3>
+                  <span class="showcase-card-ext" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </span>
+                </div>
+                <div class="showcase-card-url">joelruthvik.com</div>
+              </div>
+              <div class="showcase-card-footer">
+                <span class="showcase-card-tag">Executive Portfolio</span>
+                <span class="showcase-card-visit">Live Site &rarr;</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="showcase-hud-bar">
+            <div class="canvas-hud-overlay">
+              <span class="pulse-dot"></span>
+              <span>SHOWCASE MESH: <strong style="color: #1d4ed8;">12 LIVE SITES</strong> &bull; VERIFIED TJR TECH RELEASES</span>
+            </div>
           </div>
         </div>
       </section>
@@ -2632,87 +2856,7 @@
         }, { passive: true });
       }
 
-      // 2. Interactive Parallax Collage Visualizer Canvas (Theme-Optimized to Light System)
-      (function initCollageCanvas() {
-        const canvas = document.getElementById('portfolioHeroCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let mouseX = 0, mouseY = 0;
-
-        function resize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          width = canvas.width = rect.width;
-          height = canvas.height = rect.height;
-        }
-
-        canvas.addEventListener('mousemove', (e) => {
-          const rect = canvas.getBoundingClientRect();
-          mouseX = (e.clientX - rect.left - width / 2) / (width / 2);
-          mouseY = (e.clientY - rect.top - height / 2) / (height / 2);
-        });
-
-        canvas.addEventListener('mouseleave', () => {
-          mouseX = 0;
-          mouseY = 0;
-        });
-
-        function drawLayer(x, y, w, h, strokeColor, label, tag) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.roundRect ? ctx.roundRect(x - w / 2, y - h / 2, w, h, 8) : ctx.rect(x - w / 2, y - h / 2, w, h);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-          ctx.fill();
-          ctx.strokeStyle = strokeColor;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-
-          ctx.font = '700 11px Space Grotesk, monospace';
-          ctx.fillStyle = strokeColor;
-          ctx.fillText(label, x - w / 2 + 14, y - h / 2 + 24);
-
-          ctx.font = '600 9px Space Grotesk, monospace';
-          ctx.fillStyle = '#596A82';
-          ctx.fillText(tag, x - w / 2 + 14, y - h / 2 + 40);
-
-          ctx.strokeStyle = 'rgba(215, 224, 236, 0.7)';
-          ctx.beginPath();
-          ctx.moveTo(x - w / 2 + 14, y - h / 2 + 50);
-          ctx.lineTo(x + w / 2 - 14, y - h / 2 + 50);
-          ctx.stroke();
-
-          ctx.restore();
-        }
-
-        function render() {
-          ctx.clearRect(0, 0, width, height);
-
-          // Subtle blueprint grid
-          ctx.strokeStyle = 'rgba(215, 224, 236, 0.4)';
-          ctx.lineWidth = 1;
-          for (let x = 0; x < width; x += 36) {
-            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-          }
-          for (let y = 0; y < height; y += 36) {
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
-          }
-
-          const cx = width / 2;
-          const cy = height / 2;
-
-          // Floating browser project representations
-          drawLayer(cx - 80 + mouseX * 22, cy - 60 + mouseY * 22, 220, 90, '#315FCE', 'VENTLEY TECH LLC', 'ventleytech.com/en/');
-          drawLayer(cx + 80 - mouseX * 24, cy + 50 - mouseY * 24, 210, 85, '#168C87', 'JOEL RUTHVIK', 'joelruthvik.com');
-          drawLayer(cx + 30 + mouseX * 16, cy - 20 + mouseY * 16, 210, 85, '#7766C8', 'INFRONEX SOFT', 'infronexsoft.com');
-          drawLayer(cx - 60 - mouseX * 18, cy + 70 + mouseY * 18, 200, 80, '#C47A4A', 'ANVESH CREATIONS', 'anveshcreations.com');
-
-          requestAnimationFrame(render);
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        render();
-      })();
+      // 2. Showcase Mesh rendered via pure HTML/CSS Grid (zero overlap)
 
       // 3. FAQ Accordion Interaction
       const faqItems = document.querySelectorAll('.faq-item');

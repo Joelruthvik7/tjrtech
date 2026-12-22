@@ -748,45 +748,185 @@
       gap: 0.75rem;
     }
 
-    /* Hero Careers Canvas Visualizer */
+    /* Hero 2x2 Team Tracks Grid */
     .hero-careers-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 380px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
-      box-shadow: var(--shadow-card);
+      flex-direction: column;
+      gap: 0.25rem;
+      background-color: var(--card-bg);
+      background-image:
+        linear-gradient(to right, rgba(215, 224, 236, 0.36) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(215, 224, 236, 0.36) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
       margin-top: 1.75rem;
       overflow: hidden;
     }
 
-    #careersHeroCanvas {
-      position: absolute;
-      inset: 0;
+    .careers-tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 20px;
       width: 100%;
-      height: 100%;
-      cursor: crosshair;
+      min-width: 0;
+    }
+
+    .careers-track-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid var(--track-accent, #1d4ed8);
+      border-left: 3px solid var(--track-accent, #1d4ed8);
+      border-radius: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      min-width: 0;
+    }
+
+    .careers-track-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
+      border-color: var(--track-accent, #1d4ed8);
+    }
+
+    .careers-track-card--blue {
+      --track-accent: #1d4ed8;
+      --track-tint: #eff6ff;
+      --track-border: #bfdbfe;
+    }
+
+    .careers-track-card--emerald {
+      --track-accent: #0f766e;
+      --track-tint: #f0fdfa;
+      --track-border: #99f6e4;
+    }
+
+    .careers-track-card--indigo {
+      --track-accent: #4f46e5;
+      --track-tint: #eef2ff;
+      --track-border: #c7d2fe;
+    }
+
+    .careers-track-card--orange {
+      --track-accent: #c2410c;
+      --track-tint: #fff7ed;
+      --track-border: #fed7aa;
+    }
+
+    .careers-track-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .careers-track-num {
+      font-family: var(--tech-font);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--track-accent, #1d4ed8);
+      background: var(--track-tint, #eff6ff);
+      border: 1px solid var(--track-border, #bfdbfe);
+      padding: 0.22rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .careers-track-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--track-tint, #eff6ff);
+      border: 1px solid var(--track-border, #bfdbfe);
+      color: var(--track-accent, #1d4ed8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .careers-track-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .careers-track-desc {
+      font-size: 0.83rem;
+      color: #475569;
+      line-height: 1.48;
+      margin: 0.25rem 0 0;
+    }
+
+    .careers-track-cta {
+      font-family: var(--tech-font);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--track-accent, #1d4ed8);
+      padding-top: 0.6rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .careers-hud-bar {
+      padding: 0 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
     }
 
     .canvas-hud-overlay {
-      position: absolute;
-      bottom: 1rem;
-      left: 1.25rem;
+      position: static;
       font-family: var(--tech-font);
       font-size: 0.72rem;
       color: var(--secondary-text);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      border: 1px solid var(--surface-border-light);
-      display: flex;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      max-width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .careers-tracks-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .careers-hud-bar {
+        padding: 0 14px 14px;
+        justify-content: center;
+      }
+
+      .form-container-card {
+        padding: 1.4rem 1.15rem;
+      }
+
+      .form-input,
+      .form-textarea {
+        min-height: 44px;
+      }
+
+      .form-container-card .btn {
+        min-height: 44px;
+      }
     }
 
     /* Narrative Focus Boxquote */
@@ -1636,12 +1776,71 @@
           <a href="#career-areas" class="btn btn-secondary">5 Career Disciplines</a>
         </div>
 
-        <!-- Interactive Career Ecosystem Canvas Visualizer -->
-        <div class="hero-careers-canvas-wrap">
-          <canvas id="careersHeroCanvas" aria-label="Futuristic human and technology career ecosystem canvas"></canvas>
-          <div class="canvas-hud-overlay">
-            <span class="pulse-dot"></span>
-            <span>TALENT GRID: <strong style="color: var(--brand-blue);">ACTIVE</strong> &bull; PEOPLE &bull; TECHNOLOGY &bull; IDEAS &bull; OPPORTUNITY</span>
+        <!-- Clean 2x2 Team Tracks Grid -->
+        <div class="hero-careers-canvas-wrap" aria-label="TJR Tech core career tracks">
+          <div class="careers-tracks-grid">
+            <a href="#general-intake" class="careers-track-card careers-track-card--blue">
+              <div>
+                <div class="careers-track-head">
+                  <span class="careers-track-num">01 // TECH</span>
+                  <span class="careers-track-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  </span>
+                </div>
+                <h3 class="careers-track-title">Engineering</h3>
+                <p class="careers-track-desc">Web platforms, full-stack systems, cloud delivery, and UI engineering.</p>
+              </div>
+              <div class="careers-track-cta">Submit Profile &rarr;</div>
+            </a>
+
+            <a href="#general-intake" class="careers-track-card careers-track-card--emerald">
+              <div>
+                <div class="careers-track-head">
+                  <span class="careers-track-num">02 // TALENT</span>
+                  <span class="careers-track-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                </div>
+                <h3 class="careers-track-title">US IT Staffing</h3>
+                <p class="careers-track-desc">Technical recruiting, multi-tier vetting, and US client fulfillment.</p>
+              </div>
+              <div class="careers-track-cta">Submit Profile &rarr;</div>
+            </a>
+
+            <a href="#general-intake" class="careers-track-card careers-track-card--indigo">
+              <div>
+                <div class="careers-track-head">
+                  <span class="careers-track-num">03 // BENCH</span>
+                  <span class="careers-track-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  </span>
+                </div>
+                <h3 class="careers-track-title">Bench Sales</h3>
+                <p class="careers-track-desc">Prime vendor partnerships, consultant placement, and account growth.</p>
+              </div>
+              <div class="careers-track-cta">Submit Profile &rarr;</div>
+            </a>
+
+            <a href="#general-intake" class="careers-track-card careers-track-card--orange">
+              <div>
+                <div class="careers-track-head">
+                  <span class="careers-track-num">04 // STUDIO</span>
+                  <span class="careers-track-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="15" height="16" rx="2"/><polygon points="22 8 17 12 22 16 22 8"/></svg>
+                  </span>
+                </div>
+                <h3 class="careers-track-title">TJR Media</h3>
+                <p class="careers-track-desc">Cinematography, video editing, motion graphics, and brand storytelling.</p>
+              </div>
+              <div class="careers-track-cta">Submit Profile &rarr;</div>
+            </a>
+          </div>
+
+          <div class="careers-hud-bar">
+            <div class="canvas-hud-overlay">
+              <span class="pulse-dot"></span>
+              <span>TALENT GRID: <strong style="color: #1d4ed8;">ACTIVE</strong> &bull; PEOPLE &bull; TECHNOLOGY &bull; IDEAS &bull; OPPORTUNITY</span>
+            </div>
           </div>
         </div>
       </section>
@@ -1947,7 +2146,7 @@
               We maintain an active talent community across software engineering, recruitment operations, sales, and digital cinema.
             </p>
 
-            <div style="background: var(--card-bg); border: 1px solid var(--surface-border); border-radius: 8px; padding: 1.25rem; margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <div style="background: var(--card-bg); border: 1px solid var(--surface-border); border-radius: 8px; padding: 1.25rem; margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center;">
               <div>
                 <strong style="font-size: 0.85rem; color: var(--strong-text);">Privacy &amp; Data Ethics</strong>
                 <p style="font-size: 0.75rem; color: var(--secondary-text); margin-top: 0.2rem;">Candidate information is handled strictly for hiring review.</p>
@@ -2611,80 +2810,7 @@
         });
       });
 
-      // 7. Interactive Hero Careers Canvas Visualizer
-      (function initCareersHeroCanvas() {
-        const canvas = document.getElementById('careersHeroCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let angle = 0;
-
-        function resize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          width = canvas.width = rect.width;
-          height = canvas.height = rect.height;
-        }
-
-        const nodes = [
-          { label: 'PEOPLE', offset: 0, color: '#315FCE' },
-          { label: 'TECHNOLOGY', offset: Math.PI / 2, color: '#168C87' },
-          { label: 'IDEAS', offset: Math.PI, color: '#7766C8' },
-          { label: 'OPPORTUNITY', offset: (3 * Math.PI) / 2, color: '#C47A4A' }
-        ];
-
-        function render() {
-          ctx.clearRect(0, 0, width, height);
-
-          const cx = width / 2;
-          const cy = height / 2;
-          const radius = Math.min(width, height) * 0.38;
-
-          // Central TJR Tech Core
-          ctx.beginPath();
-          ctx.arc(cx, cy, 30, 0, Math.PI * 2);
-          ctx.fillStyle = '#315FCE';
-          ctx.fill();
-
-          ctx.font = '700 10px Space Grotesk, monospace';
-          ctx.fillStyle = '#FFFFFF';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('TJR TECH', cx, cy);
-
-          // Connected Satellite Nodes
-          nodes.forEach(node => {
-            const rad = node.offset + angle;
-            const nx = cx + Math.cos(rad) * radius;
-            const ny = cy + Math.sin(rad) * radius;
-
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.lineTo(nx, ny);
-            ctx.strokeStyle = 'rgba(49, 95, 206, 0.2)';
-            ctx.lineWidth = 1.2;
-            ctx.setLineDash([4, 4]);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            ctx.beginPath();
-            ctx.arc(nx, ny, 14, 0, Math.PI * 2);
-            ctx.fillStyle = node.color;
-            ctx.fill();
-
-            ctx.font = '700 9px Space Grotesk, monospace';
-            ctx.fillStyle = '#17253B';
-            const labelY = ny > cy ? ny + 20 : ny - 20;
-            ctx.fillText(node.label, nx, labelY);
-          });
-
-          angle += 0.0025;
-          requestAnimationFrame(render);
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        render();
-      })();
+      // 7. Team Tracks rendered via pure HTML/CSS Grid (zero overlap)
     })();
   </script>
   <script src="/responsive.js"></script>

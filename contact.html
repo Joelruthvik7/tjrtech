@@ -743,45 +743,171 @@
       gap: 1rem;
     }
 
-    /* Hero Communication Canvas Stage */
+    /* Hero 2x2 Direct Channels Grid */
     .hero-contact-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 380px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
-      box-shadow: var(--shadow-card);
+      flex-direction: column;
+      gap: 0.25rem;
+      background-color: var(--card-bg);
+      background-image:
+        linear-gradient(to right, rgba(215, 224, 236, 0.36) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(215, 224, 236, 0.36) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
       margin-top: 1.75rem;
       overflow: hidden;
     }
 
-    #contactHeroCanvas {
-      position: absolute;
-      inset: 0;
+    .contact-channels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 20px;
       width: 100%;
-      height: 100%;
-      cursor: crosshair;
+      min-width: 0;
+    }
+
+    .contact-channel-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 1.15rem 1.25rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid var(--ch-accent, #1d4ed8);
+      border-radius: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      min-width: 0;
+    }
+
+    a.contact-channel-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
+      border-color: var(--ch-accent, #1d4ed8);
+    }
+
+    .contact-channel-card--blue {
+      --ch-accent: #1d4ed8;
+      --ch-tint: #eff6ff;
+      --ch-border: #bfdbfe;
+    }
+
+    .contact-channel-card--emerald {
+      --ch-accent: #0f766e;
+      --ch-tint: #f0fdfa;
+      --ch-border: #99f6e4;
+    }
+
+    .contact-channel-card--indigo {
+      --ch-accent: #4f46e5;
+      --ch-tint: #eef2ff;
+      --ch-border: #c7d2fe;
+    }
+
+    .contact-channel-card--orange {
+      --ch-accent: #c2410c;
+      --ch-tint: #fff7ed;
+      --ch-border: #fed7aa;
+    }
+
+    .contact-channel-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--ch-tint, #eff6ff);
+      border: 1px solid var(--ch-border, #bfdbfe);
+      color: var(--ch-accent, #1d4ed8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-channel-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .contact-channel-label {
+      font-family: var(--tech-font);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ch-accent, #1d4ed8);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-channel-value {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-channel-sub {
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 0.22rem;
+      line-height: 1.4;
+    }
+
+    .contact-hud-bar {
+      padding: 0 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
     }
 
     .canvas-hud-overlay {
-      position: absolute;
-      bottom: 1rem;
-      left: 1.25rem;
+      position: static;
       font-family: var(--tech-font);
       font-size: 0.72rem;
       color: var(--secondary-text);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      border: 1px solid var(--surface-border-light);
-      display: flex;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      max-width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .contact-channels-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .contact-hud-bar {
+        padding: 0 14px 14px;
+        justify-content: center;
+      }
+
+      .main-form-card {
+        padding: 1.4rem 1.15rem;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      .main-form-card .btn {
+        min-height: 44px;
+      }
     }
 
     /* Narrative Focus Boxquote */
@@ -1617,12 +1743,59 @@
           <a href="mailto:info@tjrtech.in" class="btn btn-secondary">Direct Corporate Email</a>
         </div>
 
-        <!-- Interactive Communication Network Canvas -->
-        <div class="hero-contact-canvas-wrap">
-          <canvas id="contactHeroCanvas" aria-label="Digital communication network visualizer canvas"></canvas>
-          <div class="canvas-hud-overlay">
-            <span class="pulse-dot"></span>
-            <span>INTAKE HUB: <strong style="color: var(--brand-blue);">ONLINE</strong> &bull; HYDERABAD GLOBAL HUB &bull; US/IST TIMEZONES</span>
+        <!-- Clean 2x2 Direct Communication Channels Grid -->
+        <div class="hero-contact-canvas-wrap" aria-label="Direct communication channels">
+          <div class="contact-channels-grid">
+            <div class="contact-channel-card contact-channel-card--blue">
+              <span class="contact-channel-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div class="contact-channel-body">
+                <div class="contact-channel-label">Delivery Center</div>
+                <div class="contact-channel-value">Hyderabad Global Delivery Hub</div>
+                <div class="contact-channel-sub">Telangana, India &bull; Global Operations</div>
+              </div>
+            </div>
+
+            <a href="mailto:info@tjrtech.in" class="contact-channel-card contact-channel-card--emerald">
+              <span class="contact-channel-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <div class="contact-channel-body">
+                <div class="contact-channel-label">Official Mailbox</div>
+                <div class="contact-channel-value">info@tjrtech.in</div>
+                <div class="contact-channel-sub">Direct corporate &amp; partner inbox</div>
+              </div>
+            </a>
+
+            <div class="contact-channel-card contact-channel-card--indigo">
+              <span class="contact-channel-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div class="contact-channel-body">
+                <div class="contact-channel-label">Operating Windows</div>
+                <div class="contact-channel-value">EST / CST / IST Overlap</div>
+                <div class="contact-channel-sub">Synchronized US &amp; India coverage</div>
+              </div>
+            </div>
+
+            <div class="contact-channel-card contact-channel-card--orange">
+              <span class="contact-channel-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+              <div class="contact-channel-body">
+                <div class="contact-channel-label">Service SLA</div>
+                <div class="contact-channel-value">Response Within 1 Business Day</div>
+                <div class="contact-channel-sub">Reviewed directly by practice leads</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-hud-bar">
+            <div class="canvas-hud-overlay">
+              <span class="pulse-dot"></span>
+              <span>INTAKE HUB: <strong style="color: #1d4ed8;">ONLINE</strong> &bull; HYDERABAD GLOBAL HUB &bull; US/IST TIMEZONES</span>
+            </div>
           </div>
         </div>
       </section>
@@ -2462,83 +2635,7 @@
         });
       });
 
-      // 5. Interactive Communication Signal Canvas (Hero Visualizer)
-      (function initContactCanvas() {
-        const canvas = document.getElementById('contactHeroCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let packets = [];
-
-        function resize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          width = canvas.width = rect.width;
-          height = canvas.height = rect.height;
-          initPackets();
-        }
-
-        function initPackets() {
-          packets = [];
-          const count = Math.min(Math.floor((width * height) / 10000), 45);
-          for (let i = 0; i < count; i++) {
-            packets.push({
-              x: Math.random() * width,
-              y: Math.random() * height,
-              vx: (Math.random() - 0.5) * 0.45,
-              vy: (Math.random() - 0.5) * 0.45,
-              radius: Math.random() * 2 + 1.2,
-              primary: Math.random() > 0.4
-            });
-          }
-        }
-
-        function render() {
-          ctx.clearRect(0, 0, width, height);
-
-          // Center orbit indicator
-          const cx = width / 2;
-          const cy = height / 2;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 95, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(49, 95, 206, 0.1)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([4, 6]);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          for (let i = 0; i < packets.length; i++) {
-            const p = packets[i];
-            p.x += p.vx;
-            p.y += p.vy;
-
-            if (p.x < 0 || p.x > width) p.vx *= -1;
-            if (p.y < 0 || p.y > height) p.vy *= -1;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.primary ? 'rgba(49, 95, 206, 0.7)' : 'rgba(22, 140, 135, 0.65)';
-            ctx.fill();
-
-            for (let j = i + 1; j < packets.length; j++) {
-              const p2 = packets[j];
-              const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-              if (dist < 95) {
-                ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.strokeStyle = `rgba(49, 95, 206, ${0.16 * (1 - dist / 95)})`;
-                ctx.lineWidth = 1;
-                ctx.stroke();
-              }
-            }
-          }
-          requestAnimationFrame(render);
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        render();
-      })();
+      // 5. Direct Channels rendered via pure HTML/CSS Grid (zero overlap)
     })();
   </script>
   <script src="/responsive.js"></script>
