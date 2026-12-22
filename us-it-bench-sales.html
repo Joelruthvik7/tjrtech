@@ -756,44 +756,225 @@
       gap: 0.75rem;
     }
 
-    /* Hero Network Visualizer Canvas Stage */
+    /* Hero Hub-and-Spoke Bench Desk Visual */
     .hero-network-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 380px;
+      min-height: 328px;
+      height: 328px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(204, 251, 241, 0.78) 0%, rgba(240, 253, 250, 0.4) 30%, rgba(255, 255, 255, 0) 58%),
+        #FFFFFF;
+      border: 1px solid #ccfbf1;
+      border-radius: 12px;
       box-shadow: var(--shadow-card);
       margin-top: 1.75rem;
       overflow: hidden;
     }
 
-    #benchNetworkCanvas {
+    .bench-hub-lines {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bench-line {
+      stroke: #99f6e4;
+      stroke-width: 1.75;
+      stroke-dasharray: 5 5;
+      vector-effect: non-scaling-stroke;
+      transition: stroke 0.22s var(--ease-bounce), stroke-width 0.22s var(--ease-bounce);
+    }
+
+    .bench-hub-grid {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template-rows: 1fr auto 1fr;
+      grid-template-areas:
+        "tl . tr"
+        ". hub ."
+        "bl . br";
+      align-items: center;
+      gap: 0.25rem 0.65rem;
+      padding: 1.25rem 1.35rem 3.35rem;
+    }
+
+    .bench-center-hub {
+      grid-area: hub;
+      justify-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      background: #0f766e;
+      color: #FFFFFF;
+      padding: 0.82rem 1.35rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 26px rgba(15, 118, 110, 0.22), 0 0 0 6px rgba(204, 251, 241, 0.55);
+      text-align: center;
+      user-select: none;
+    }
+
+    .bench-hub-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .bench-hub-subtitle {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+    }
+
+    .bench-node-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      width: 100%;
+      max-width: 245px;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.76rem 0.95rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s var(--ease-bounce), border-color 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+      min-width: 0;
+    }
+
+    .bench-node-card[data-node="tl"] { grid-area: tl; align-self: start; justify-self: start; }
+    .bench-node-card[data-node="tr"] { grid-area: tr; align-self: start; justify-self: end; }
+    .bench-node-card[data-node="bl"] { grid-area: bl; align-self: end; justify-self: start; }
+    .bench-node-card[data-node="br"] { grid-area: br; align-self: end; justify-self: end; }
+
+    .bench-node-card:hover {
+      transform: translateY(-2px);
+      border-color: #0f766e;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .bench-node-num {
+      font-family: var(--tech-font);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 5px;
+      padding: 0.1rem 0.42rem;
+      align-self: flex-start;
+      line-height: 1.3;
+    }
+
+    .bench-node-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-top: 0.12rem;
+    }
+
+    .bench-node-desc {
+      font-size: 0.74rem;
+      color: #475569;
+      line-height: 1.3;
+    }
+
+    .hero-network-canvas-wrap:has(.bench-node-card[data-node="tl"]:hover) .bench-line-tl,
+    .hero-network-canvas-wrap:has(.bench-node-card[data-node="tr"]:hover) .bench-line-tr,
+    .hero-network-canvas-wrap:has(.bench-node-card[data-node="bl"]:hover) .bench-line-bl,
+    .hero-network-canvas-wrap:has(.bench-node-card[data-node="br"]:hover) .bench-line-br {
+      stroke: #0f766e;
+      stroke-width: 2.25;
     }
 
     .canvas-hud-overlay {
       position: absolute;
-      bottom: 1rem;
-      left: 1.25rem;
+      bottom: 0.85rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
       font-family: var(--tech-font);
-      font-size: 0.72rem;
-      color: var(--secondary-text);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      border: 1px solid var(--surface-border-light);
-      display: flex;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid #ccfbf1;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      white-space: nowrap;
+      max-width: calc(100% - 2rem);
+    }
+
+    @media (max-width: 640px) {
+      .hero-network-canvas-wrap {
+        min-height: 0;
+        height: auto;
+        background:
+          radial-gradient(circle at 50% 18%, rgba(204, 251, 241, 0.72) 0%, rgba(255, 255, 255, 0) 58%),
+          #FFFFFF;
+      }
+      .bench-hub-lines { display: none; }
+      .bench-hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        grid-template-areas:
+          "hub hub"
+          "tl tr"
+          "bl br";
+        gap: 0.7rem;
+        padding: 1rem 1rem 0.85rem;
+      }
+      .bench-center-hub { width: 100%; }
+      .bench-node-card {
+        max-width: none;
+        padding: 0.74rem 0.78rem;
+      }
+      .bench-node-title { font-size: 0.82rem; }
+      .bench-node-desc { font-size: 0.71rem; }
+      .canvas-hud-overlay {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        margin: 0 1rem 0.9rem;
+        align-self: center;
+        white-space: normal;
+        text-align: center;
+        justify-content: center;
+        border-radius: 8px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .bench-hub-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "hub"
+          "tl"
+          "tr"
+          "bl"
+          "br";
+      }
     }
 
     /* Narrative Boxquote */
@@ -1409,6 +1590,7 @@
     }
   </style>
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/responsive.css">
 </head>
 <body>
 
@@ -1684,12 +1866,49 @@
           <a href="contact.html" class="btn btn-secondary">Contact Bench Desk</a>
         </div>
 
-        <!-- Interactive Bench Network Visualizer Canvas -->
-        <div class="hero-network-canvas-wrap">
-          <canvas id="benchNetworkCanvas" aria-label="Interactive digital consultant network canvas"></canvas>
+        <!-- Hub-and-Spoke Consultant Representation Visual -->
+        <div class="hero-network-canvas-wrap" aria-label="Dedicated Bench Desk consultant representation hub">
+          <svg class="bench-hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line class="bench-line bench-line-tl" x1="20" y1="22" x2="50" y2="44.5"></line>
+            <line class="bench-line bench-line-tr" x1="80" y1="22" x2="50" y2="44.5"></line>
+            <line class="bench-line bench-line-bl" x1="20" y1="67" x2="50" y2="44.5"></line>
+            <line class="bench-line bench-line-br" x1="80" y1="67" x2="50" y2="44.5"></line>
+          </svg>
+
+          <div class="bench-hub-grid">
+            <div class="bench-center-hub">
+              <div class="bench-hub-title">Dedicated Bench Desk</div>
+              <div class="bench-hub-subtitle">Transparent Representation</div>
+            </div>
+
+            <div class="bench-node-card" data-node="tl">
+              <span class="bench-node-num">01</span>
+              <div class="bench-node-title">Profile Optimization</div>
+              <div class="bench-node-desc">Narrative &amp; Tech Positioning</div>
+            </div>
+
+            <div class="bench-node-card" data-node="tr">
+              <span class="bench-node-num">02</span>
+              <div class="bench-node-title">Prime Vendor Reach</div>
+              <div class="bench-node-desc">Tier-1 Direct Openings</div>
+            </div>
+
+            <div class="bench-node-card" data-node="bl">
+              <span class="bench-node-num">03</span>
+              <div class="bench-node-title">Rate Negotiation</div>
+              <div class="bench-node-desc">Clear Terms &amp; Margins</div>
+            </div>
+
+            <div class="bench-node-card" data-node="br">
+              <span class="bench-node-num">04</span>
+              <div class="bench-node-title">Interview Support</div>
+              <div class="bench-node-desc">Submittal to Closure</div>
+            </div>
+          </div>
+
           <div class="canvas-hud-overlay">
             <span class="pulse-dot-teal"></span>
-            <span>BENCH GRID: <strong style="color: var(--accent-teal);">ONLINE</strong> &bull; TIER-1 PRIME VENDOR CHANNELS ACTIVE</span>
+            <span>BENCH GRID: <strong style="color: #0f766e;">ONLINE</strong> &bull; TIER-1 PRIME VENDOR CHANNELS ACTIVE</span>
           </div>
         </div>
       </section>
@@ -2512,83 +2731,7 @@
         }, { passive: true });
       }
 
-      // 2. Interactive Hero Network Canvas (Bench Theme-Optimized)
-      (function initBenchCanvas() {
-        const canvas = document.getElementById('benchNetworkCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let nodes = [];
-
-        function setSize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          width = canvas.width = rect.width;
-          height = canvas.height = rect.height;
-          initNodes();
-        }
-
-        function initNodes() {
-          nodes = [];
-          const count = Math.min(Math.floor((width * height) / 10000), 45);
-          for (let i = 0; i < count; i++) {
-            nodes.push({
-              x: Math.random() * width,
-              y: Math.random() * height,
-              vx: (Math.random() - 0.5) * 0.5,
-              vy: (Math.random() - 0.5) * 0.5,
-              radius: Math.random() * 2 + 1.2,
-              teal: Math.random() > 0.4
-            });
-          }
-        }
-
-        function render() {
-          ctx.clearRect(0, 0, width, height);
-
-          // Orbit Center Indicator
-          const cx = width / 2;
-          const cy = height / 2;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 90, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(22, 140, 135, 0.12)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([4, 6]);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          for (let i = 0; i < nodes.length; i++) {
-            const p = nodes[i];
-            p.x += p.vx;
-            p.y += p.vy;
-
-            if (p.x < 0 || p.x > width) p.vx *= -1;
-            if (p.y < 0 || p.y > height) p.vy *= -1;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.teal ? 'rgba(22, 140, 135, 0.75)' : 'rgba(49, 95, 206, 0.6)';
-            ctx.fill();
-
-            for (let j = i + 1; j < nodes.length; j++) {
-              const p2 = nodes[j];
-              const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-              if (dist < 90) {
-                ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.strokeStyle = `rgba(22, 140, 135, ${0.16 * (1 - dist / 90)})`;
-                ctx.lineWidth = 1;
-                ctx.stroke();
-              }
-            }
-          }
-          requestAnimationFrame(render);
-        }
-
-        window.addEventListener('resize', setSize);
-        setSize();
-        render();
-      })();
+      // 2. Hero Bench Desk Hub uses pure HTML/CSS/inline SVG (no canvas script needed)
 
       // 3. Interactive Technology Constellation Ecosystem
       (function initConstellation() {
@@ -2722,5 +2865,6 @@
       });
     })();
   </script>
+  <script src="/responsive.js"></script>
 </body>
 </html>

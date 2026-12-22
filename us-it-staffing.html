@@ -749,44 +749,202 @@
       gap: 0.85rem;
     }
 
-    /* Hero Matching Canvas Stage */
+    /* Hero 4-Node Staffing Pipeline */
     .hero-matching-canvas-wrap {
       position: relative;
+      container-type: inline-size;
       width: 100%;
-      height: 380px;
+      min-height: 300px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
+      justify-content: space-between;
+      gap: 1.1rem;
+      padding: 1.25rem 1.35rem 1.05rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(219, 234, 254, 0.72) 0%, rgba(239, 246, 255, 0.35) 38%, rgba(255, 255, 255, 0) 70%),
+        #FFFFFF;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
       box-shadow: var(--shadow-card);
       margin-top: 1.75rem;
       overflow: hidden;
     }
 
-    #heroMatchingCanvas {
+    .staffing-top-pill {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.34rem 0.9rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-family: var(--tech-font);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .staffing-top-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+      flex-shrink: 0;
+    }
+
+    .staffing-pipeline-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0;
+    }
+
+    .staffing-connector-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .staffing-connector-line {
+      stroke: #bfdbfe;
+      stroke-width: 2;
+      stroke-dasharray: 5 5;
+      vector-effect: non-scaling-stroke;
+      transition: stroke 0.2s var(--ease-bounce);
+    }
+
+    .staffing-pipeline-grid {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .staffing-node-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 1rem 0.95rem;
+      background: #FFFFFF;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s var(--ease-bounce), border-color 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+      min-width: 0;
+    }
+
+    .staffing-node-card:hover {
+      transform: translateY(-2px);
+      border-color: #2563eb;
+      box-shadow: 0 10px 22px rgba(29, 78, 216, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .staffing-pipeline-stage:has(.staffing-node-card:hover) .staffing-connector-line {
+      stroke: #2563eb;
+    }
+
+    .staffing-node-kicker {
+      font-family: var(--tech-font);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 5px;
+      padding: 0.16rem 0.45rem;
+      align-self: flex-start;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .staffing-node-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .staffing-node-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #475569;
+      margin-top: auto;
+    }
+
+    .staffing-node-meta::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #60a5fa;
+      flex-shrink: 0;
     }
 
     .canvas-hud-overlay {
-      position: absolute;
-      bottom: 1rem;
-      left: 1.25rem;
+      position: relative;
+      z-index: 2;
       font-family: var(--tech-font);
-      font-size: 0.72rem;
-      color: var(--secondary-text);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      border: 1px solid var(--surface-border-light);
-      display: flex;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid #dbeafe;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    @container (max-width: 660px) {
+      .staffing-connector-svg { display: none; }
+      .staffing-pipeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-matching-canvas-wrap {
+        min-height: 0;
+        padding: 1rem;
+        gap: 0.85rem;
+      }
+      .staffing-connector-svg { display: none; }
+      .staffing-pipeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+      .staffing-node-card { padding: 0.8rem 0.78rem; }
+      .staffing-node-title { font-size: 0.82rem; }
+      .canvas-hud-overlay {
+        white-space: normal;
+        border-radius: 8px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .staffing-pipeline-grid { grid-template-columns: 1fr; }
     }
 
     /* Narrative Boxquote */
@@ -1368,6 +1526,7 @@
     }
   </style>
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/responsive.css">
 </head>
 <body>
 
@@ -1630,12 +1789,44 @@
           <a href="contact.html" class="btn btn-secondary">Talk to Staffing Team</a>
         </div>
 
-        <!-- Interactive Talent Matching Flow Canvas -->
-        <div class="hero-matching-canvas-wrap">
-          <canvas id="heroMatchingCanvas" aria-label="Abstract talent matching data flow canvas"></canvas>
+        <!-- 4-Node Connected Staffing Pipeline -->
+        <div class="hero-matching-canvas-wrap" aria-label="US IT Staffing 4-stage delivery pipeline">
+          <div class="staffing-top-pill">
+            <span class="staffing-top-dot" aria-hidden="true"></span>
+            <span>Hyderabad Hub &rarr; North America</span>
+          </div>
+
+          <div class="staffing-pipeline-stage">
+            <svg class="staffing-connector-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+              <line class="staffing-connector-line" x1="12" y1="5" x2="88" y2="5"></line>
+            </svg>
+            <div class="staffing-pipeline-grid">
+              <div class="staffing-node-card">
+                <span class="staffing-node-kicker">01 // SOURCING</span>
+                <div class="staffing-node-title">US Time-Zone Talent Pool</div>
+                <div class="staffing-node-meta">Active &amp; passive reach</div>
+              </div>
+              <div class="staffing-node-card">
+                <span class="staffing-node-kicker">02 // SCREENING</span>
+                <div class="staffing-node-title">Multi-Tier Tech Vetting</div>
+                <div class="staffing-node-meta">Skill &amp; domain verified</div>
+              </div>
+              <div class="staffing-node-card">
+                <span class="staffing-node-kicker">03 // SUBMISSION</span>
+                <div class="staffing-node-title">Shortlist Delivery</div>
+                <div class="staffing-node-meta">Aligned to brief &amp; rate</div>
+              </div>
+              <div class="staffing-node-card">
+                <span class="staffing-node-kicker">04 // ONBOARDING</span>
+                <div class="staffing-node-title">Contract, C2C &amp; FTE</div>
+                <div class="staffing-node-meta">Start-date coordination</div>
+              </div>
+            </div>
+          </div>
+
           <div class="canvas-hud-overlay">
             <span class="pulse-dot"></span>
-            <span>MATCHING MESH: <strong style="color: var(--brand-blue);">ACTIVE</strong> &bull; US NATIONAL TALENT SUPPLY</span>
+            <span>MATCHING MESH: <strong style="color: #1d4ed8;">ACTIVE</strong> &bull; US NATIONAL TALENT SUPPLY</span>
           </div>
         </div>
       </section>
@@ -2456,83 +2647,7 @@
         }, { passive: true });
       }
 
-      // 2. Interactive Hero Talent Matching Canvas (Clean Light-Mode Mesh)
-      (function initHeroMatchingCanvas() {
-        const canvas = document.getElementById('heroMatchingCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let packets = [];
-
-        function setSize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          width = canvas.width = rect.width;
-          height = canvas.height = rect.height;
-          initPackets();
-        }
-
-        function initPackets() {
-          packets = [];
-          const count = Math.min(Math.floor((width * height) / 10000), 45);
-          for (let i = 0; i < count; i++) {
-            packets.push({
-              x: Math.random() * width,
-              y: Math.random() * height,
-              vx: (Math.random() - 0.5) * 0.5,
-              vy: (Math.random() - 0.5) * 0.5,
-              radius: Math.random() * 2 + 1.2,
-              primary: Math.random() > 0.4
-            });
-          }
-        }
-
-        function render() {
-          ctx.clearRect(0, 0, width, height);
-
-          // Orbit Center Indicator
-          const cx = width / 2;
-          const cy = height / 2;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 90, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(49, 95, 206, 0.1)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([4, 6]);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          for (let i = 0; i < packets.length; i++) {
-            const p = packets[i];
-            p.x += p.vx;
-            p.y += p.vy;
-
-            if (p.x < 0 || p.x > width) p.vx *= -1;
-            if (p.y < 0 || p.y > height) p.vy *= -1;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.primary ? 'rgba(49, 95, 206, 0.7)' : 'rgba(22, 140, 135, 0.65)';
-            ctx.fill();
-
-            for (let j = i + 1; j < packets.length; j++) {
-              const p2 = packets[j];
-              const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-              if (dist < 90) {
-                ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.strokeStyle = `rgba(49, 95, 206, ${0.16 * (1 - dist / 90)})`;
-                ctx.lineWidth = 1;
-                ctx.stroke();
-              }
-            }
-          }
-          requestAnimationFrame(render);
-        }
-
-        window.addEventListener('resize', setSize);
-        setSize();
-        render();
-      })();
+      // 2. Hero Staffing Pipeline uses pure HTML/CSS/inline SVG (no canvas script needed)
 
       // 3. Interactive Technology Domain Ecosystem
       (function initDomainEcosystem() {
@@ -2672,5 +2787,6 @@
       });
     })();
   </script>
+  <script src="/responsive.js"></script>
 </body>
 </html>

@@ -745,45 +745,178 @@
       gap: 0.85rem;
     }
 
-    /* Hero Cinematic Canvas Stage */
+    /* Hero Studio Viewfinder Storyboard Grid */
     .hero-cinematic-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 380px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
+      gap: 1rem;
+      padding: 1.35rem 1.45rem 1.1rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(254, 215, 170, 0.55) 0%, rgba(255, 247, 237, 0.45) 38%, rgba(255, 255, 255, 0) 70%),
+        #FFFFFF;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
       box-shadow: var(--shadow-card);
       margin-top: 1.75rem;
       overflow: hidden;
     }
 
-    #mediaHeroCanvas {
+    .media-vf-corner {
       position: absolute;
-      inset: 0;
+      width: 18px;
+      height: 18px;
+      border-color: #c2410c;
+      border-style: solid;
+      border-width: 0;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .media-vf-corner.tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 4px; }
+    .media-vf-corner.tr { top: 10px; right: 10px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 4px; }
+    .media-vf-corner.bl { bottom: 10px; left: 10px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 4px; }
+    .media-vf-corner.br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 4px; }
+
+    .media-vf-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0 0.25rem;
+    }
+
+    .media-vf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      font-family: var(--tech-font);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #c2410c;
+      white-space: nowrap;
+    }
+
+    .media-vf-rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c2410c;
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.18);
+    }
+
+    .media-vf-spec {
+      font-family: var(--tech-font);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #9a3412;
+      white-space: nowrap;
+    }
+
+    .media-storyboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
       width: 100%;
-      height: 100%;
-      cursor: crosshair;
+    }
+
+    .media-stage-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.95rem 1.05rem;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s var(--ease-bounce), border-color 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce), background-color 0.2s var(--ease-bounce);
+      min-width: 0;
+    }
+
+    .media-stage-card:hover {
+      transform: translateY(-2px);
+      border-color: #c2410c;
+      background: #fff7ed;
+      box-shadow: 0 10px 22px rgba(194, 65, 12, 0.11), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .media-stage-kicker {
+      font-family: var(--tech-font);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #c2410c;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 5px;
+      padding: 0.14rem 0.45rem;
+      align-self: flex-start;
+      line-height: 1.3;
+    }
+
+    .media-stage-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-top: 0.18rem;
+    }
+
+    .media-stage-desc {
+      font-size: 0.76rem;
+      color: #475569;
+      line-height: 1.35;
     }
 
     .canvas-hud-overlay {
-      position: absolute;
-      bottom: 1rem;
-      left: 1.25rem;
+      align-self: center;
       font-family: var(--tech-font);
-      font-size: 0.72rem;
-      color: var(--secondary-text);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      border: 1px solid var(--surface-border-light);
-      display: flex;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid #fed7aa;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero-cinematic-canvas-wrap {
+        padding: 1.1rem 1rem 0.95rem;
+        gap: 0.8rem;
+      }
+      .media-storyboard-grid {
+        gap: 0.65rem;
+      }
+      .media-stage-card {
+        padding: 0.78rem 0.82rem;
+      }
+      .media-stage-title { font-size: 0.84rem; }
+      .media-stage-desc { font-size: 0.72rem; }
+      .canvas-hud-overlay {
+        white-space: normal;
+        border-radius: 8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .media-storyboard-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Narrative Boxquote */
@@ -1412,6 +1545,7 @@
     }
   </style>
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/responsive.css">
 </head>
 <body>
 
@@ -1674,12 +1808,47 @@
           <a href="portfolio.html" class="btn btn-secondary">Explore Agency Proofs</a>
         </div>
 
-        <!-- Interactive Cinematic Lens Reticle Canvas -->
-        <div class="hero-cinematic-canvas-wrap">
-          <canvas id="mediaHeroCanvas" aria-label="Abstract cinematic lens and timeline visualization"></canvas>
+        <!-- Camera Viewfinder Studio Storyboard Grid -->
+        <div class="hero-cinematic-canvas-wrap" aria-label="TJR Media Studio 4-stage production viewfinder">
+          <span class="media-vf-corner tl" aria-hidden="true"></span>
+          <span class="media-vf-corner tr" aria-hidden="true"></span>
+          <span class="media-vf-corner bl" aria-hidden="true"></span>
+          <span class="media-vf-corner br" aria-hidden="true"></span>
+
+          <div class="media-vf-topbar">
+            <span class="media-vf-badge">
+              <span class="media-vf-rec-dot" aria-hidden="true"></span>
+              <span>TJR MEDIA</span>
+            </span>
+            <span class="media-vf-spec">4K HDR &bull; STUDIO &amp; ON-SITE</span>
+          </div>
+
+          <div class="media-storyboard-grid">
+            <div class="media-stage-card">
+              <span class="media-stage-kicker">01 // CONCEPT</span>
+              <div class="media-stage-title">Story Scripting</div>
+              <div class="media-stage-desc">Narrative &amp; Creative Direction</div>
+            </div>
+            <div class="media-stage-card">
+              <span class="media-stage-kicker">02 // CAPTURE</span>
+              <div class="media-stage-title">4K Brand Cinema</div>
+              <div class="media-stage-desc">Executive &amp; Commercial Shoots</div>
+            </div>
+            <div class="media-stage-card">
+              <span class="media-stage-kicker">03 // POST</span>
+              <div class="media-stage-title">Motion &amp; VFX</div>
+              <div class="media-stage-desc">Color Grading, Sound &amp; Edits</div>
+            </div>
+            <div class="media-stage-card">
+              <span class="media-stage-kicker">04 // RELEASE</span>
+              <div class="media-stage-title">Digital Campaigns</div>
+              <div class="media-stage-desc">Short-Form Ads &amp; Launches</div>
+            </div>
+          </div>
+
           <div class="canvas-hud-overlay">
             <span class="pulse-dot-copper"></span>
-            <span>PRODUCTION DEPLOYED: <strong style="color: var(--accent-copper);">TJR MEDIA STUDIO</strong> &bull; 4K CINEMATOGRAPHY &amp; VFX</span>
+            <span>PRODUCTION DEPLOYED: <strong style="color: #c2410c;">TJR MEDIA STUDIO</strong> &bull; 4K CINEMATOGRAPHY &amp; VFX</span>
           </div>
         </div>
       </section>
@@ -2583,86 +2752,7 @@
         }, { passive: true });
       }
 
-      // 2. Interactive Hero Cinematic Canvas (Abstract Aperture & Reticle Rings)
-      (function initCinematicCanvas() {
-        const canvas = document.getElementById('mediaHeroCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let angle = 0;
-
-        function resize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          width = canvas.width = rect.width;
-          height = canvas.height = rect.height;
-        }
-
-        function render() {
-          ctx.clearRect(0, 0, width, height);
-
-          const cx = width / 2;
-          const cy = height / 2;
-          const maxR = Math.min(width, height) * 0.42;
-
-          ctx.save();
-          ctx.translate(cx, cy);
-
-          // Outer aperture ring
-          ctx.beginPath();
-          ctx.arc(0, 0, maxR, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(196, 122, 74, 0.28)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([8, 12]);
-          ctx.stroke();
-
-          // Second counter-rotating ring
-          ctx.beginPath();
-          ctx.arc(0, 0, maxR * 0.75, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(49, 95, 206, 0.22)';
-          ctx.lineWidth = 1.2;
-          ctx.setLineDash([4, 8]);
-          ctx.stroke();
-
-          // Inner solid target circle
-          ctx.beginPath();
-          ctx.arc(0, 0, maxR * 0.45, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(215, 224, 236, 0.8)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([]);
-          ctx.stroke();
-
-          // Reticle crosshair ticks
-          for (let i = 0; i < 12; i++) {
-            const rad = (i * Math.PI) / 6 + angle;
-            const x1 = Math.cos(rad) * (maxR - 10);
-            const y1 = Math.sin(rad) * (maxR - 10);
-            const x2 = Math.cos(rad) * (maxR + 5);
-            const y2 = Math.sin(rad) * (maxR + 5);
-
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            ctx.lineTo(x2, y2);
-            ctx.strokeStyle = 'rgba(196, 122, 74, 0.45)';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-          }
-
-          // Center recording indicator dot
-          ctx.beginPath();
-          ctx.arc(0, 0, 5, 0, Math.PI * 2);
-          ctx.fillStyle = '#C47A4A';
-          ctx.fill();
-
-          ctx.restore();
-
-          angle += 0.0025;
-          requestAnimationFrame(render);
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        render();
-      })();
+      // 2. Hero Studio Viewfinder uses pure HTML/CSS (no canvas script needed)
 
       // 3. FAQ Accordion Interaction
       const faqItems = document.querySelectorAll('.faq-item');
@@ -2687,5 +2777,6 @@
       });
     })();
   </script>
+  <script src="/responsive.js"></script>
 </body>
 </html>

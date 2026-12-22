@@ -756,45 +756,154 @@
       gap: 0.75rem;
     }
 
-    /* Hero Interactive UI Layers Canvas Stage */
+    /* Hero 4-Layer Architecture Stack Visual */
     .hero-layers-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 380px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
+      gap: 0.95rem;
+      padding: 1.25rem 1.35rem 1.05rem;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(224, 231, 255, 0.72) 0%, rgba(238, 242, 255, 0.35) 38%, rgba(255, 255, 255, 0) 68%),
+        #FFFFFF;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
       box-shadow: var(--shadow-card);
       margin-top: 1.75rem;
       overflow: hidden;
     }
 
-    #webHeroCanvas {
-      position: absolute;
-      inset: 0;
+    .web-stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.62rem;
       width: 100%;
-      height: 100%;
-      cursor: crosshair;
+    }
+
+    .web-stack-layer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.78rem 1rem;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
+      border-left: 3.5px solid #6366f1;
+      border-radius: 9px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s var(--ease-bounce), border-color 0.2s var(--ease-bounce), background-color 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+      min-width: 0;
+    }
+
+    .web-stack-layer:nth-child(2) { border-left-color: #4f46e5; }
+    .web-stack-layer:nth-child(3) { border-left-color: #4338ca; }
+    .web-stack-layer:nth-child(4) { border-left-color: #3730a3; }
+
+    .web-stack-layer:hover {
+      transform: translateX(5px);
+      background: #eef2ff;
+      border-color: #4f46e5;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.12);
+    }
+
+    .web-stack-main {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .web-stack-kicker {
+      font-family: var(--tech-font);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #4f46e5;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 5px;
+      padding: 0.18rem 0.48rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .web-stack-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .web-stack-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .web-stack-badge {
+      font-family: var(--tech-font);
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: #3730a3;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      padding: 0.16rem 0.56rem;
+      white-space: nowrap;
     }
 
     .canvas-hud-overlay {
-      position: absolute;
-      bottom: 1rem;
-      left: 1.25rem;
+      align-self: center;
       font-family: var(--tech-font);
-      font-size: 0.72rem;
-      color: var(--secondary-text);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      border: 1px solid var(--surface-border-light);
-      display: flex;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .web-stack-layer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+      }
+      .web-stack-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.32rem;
+      }
+      .web-stack-badges {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-layers-canvas-wrap {
+        padding: 1rem;
+        gap: 0.8rem;
+      }
+      .web-stack-layer { padding: 0.72rem 0.85rem; }
+      .web-stack-title { font-size: 0.85rem; }
+      .canvas-hud-overlay {
+        white-space: normal;
+        border-radius: 8px;
+      }
     }
 
     /* Narrative Boxquote */
@@ -1345,6 +1454,7 @@
     }
   </style>
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/responsive.css">
 </head>
 <body>
 
@@ -1614,12 +1724,57 @@
           <a href="portfolio.html" class="btn btn-secondary">View Portfolio Proofs</a>
         </div>
 
-        <!-- Interactive 3D UI Layers Canvas Visualizer -->
-        <div class="hero-layers-canvas-wrap">
-          <canvas id="webHeroCanvas" aria-label="Interactive floating website layers canvas"></canvas>
+        <!-- Crisp 4-Layer Architecture Stack -->
+        <div class="hero-layers-canvas-wrap" aria-label="4-layer web engineering architecture stack">
+          <div class="web-stack-list">
+            <div class="web-stack-layer">
+              <div class="web-stack-main">
+                <span class="web-stack-kicker">01 // INTERFACE</span>
+                <div class="web-stack-title">Design System Tokens</div>
+              </div>
+              <div class="web-stack-badges">
+                <span class="web-stack-badge">UI/UX</span>
+                <span class="web-stack-badge">Responsive</span>
+              </div>
+            </div>
+
+            <div class="web-stack-layer">
+              <div class="web-stack-main">
+                <span class="web-stack-kicker">02 // FRONTEND</span>
+                <div class="web-stack-title">React &amp; Next.js Components</div>
+              </div>
+              <div class="web-stack-badges">
+                <span class="web-stack-badge">TypeScript</span>
+                <span class="web-stack-badge">SSR</span>
+              </div>
+            </div>
+
+            <div class="web-stack-layer">
+              <div class="web-stack-main">
+                <span class="web-stack-kicker">03 // BACKEND &amp; API</span>
+                <div class="web-stack-title">Cloud Services &amp; Integrations</div>
+              </div>
+              <div class="web-stack-badges">
+                <span class="web-stack-badge">REST/GraphQL</span>
+                <span class="web-stack-badge">Auth</span>
+              </div>
+            </div>
+
+            <div class="web-stack-layer">
+              <div class="web-stack-main">
+                <span class="web-stack-kicker">04 // PERFORMANCE</span>
+                <div class="web-stack-title">Edge Deploy &amp; Core Web Vitals</div>
+              </div>
+              <div class="web-stack-badges">
+                <span class="web-stack-badge">CI/CD</span>
+                <span class="web-stack-badge">Low Latency</span>
+              </div>
+            </div>
+          </div>
+
           <div class="canvas-hud-overlay">
             <span class="pulse-dot-violet"></span>
-            <span>STACK RUNTIME: <strong style="color: var(--accent-violet);">REACT &amp; NEXT.JS</strong> &bull; ULTRA-LOW LATENCY RENDERING</span>
+            <span>STACK RUNTIME: <strong style="color: #4f46e5;">REACT &amp; NEXT.JS</strong> &bull; ULTRA-LOW LATENCY RENDERING</span>
           </div>
         </div>
       </section>
@@ -2492,85 +2647,7 @@
         }, { passive: true });
       }
 
-      // 2. Interactive Floating UI Layers Canvas (Theme-Optimized to Light System)
-      (function initHeroLayersCanvas() {
-        const canvas = document.getElementById('webHeroCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let mouseX = 0, mouseY = 0;
-
-        function resize() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          width = canvas.width = rect.width;
-          height = canvas.height = rect.height;
-        }
-
-        canvas.addEventListener('mousemove', (e) => {
-          const rect = canvas.getBoundingClientRect();
-          mouseX = (e.clientX - rect.left - width / 2) / (width / 2);
-          mouseY = (e.clientY - rect.top - height / 2) / (height / 2);
-        });
-
-        canvas.addEventListener('mouseleave', () => {
-          mouseX = 0;
-          mouseY = 0;
-        });
-
-        function drawLayer(offsetX, offsetY, label, strokeColor, fillColor) {
-          const w = Math.min(width * 0.6, 280);
-          const h = 110;
-          const cx = width / 2 + offsetX * mouseX * 22;
-          const cy = height / 2 + offsetY * mouseY * 22 + offsetY;
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.roundRect ? ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 8) : ctx.rect(cx - w / 2, cy - h / 2, w, h);
-          ctx.fillStyle = fillColor;
-          ctx.fill();
-          ctx.strokeStyle = strokeColor;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-
-          ctx.font = '700 10.5px Space Grotesk, monospace';
-          ctx.fillStyle = strokeColor;
-          ctx.fillText(label, cx - w / 2 + 16, cy - h / 2 + 26);
-
-          ctx.strokeStyle = 'rgba(215, 224, 236, 0.7)';
-          ctx.beginPath();
-          ctx.moveTo(cx - w / 2 + 16, cy - h / 2 + 36);
-          ctx.lineTo(cx + w / 2 - 16, cy - h / 2 + 36);
-          ctx.stroke();
-
-          ctx.restore();
-        }
-
-        function render() {
-          ctx.clearRect(0, 0, width, height);
-
-          // Subtle blueprint grid
-          ctx.strokeStyle = 'rgba(215, 224, 236, 0.35)';
-          ctx.lineWidth = 1;
-          for (let x = 0; x < width; x += 36) {
-            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-          }
-          for (let y = 0; y < height; y += 36) {
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
-          }
-
-          // 4 Floating Layers
-          drawLayer(1.2, 70, '04 // SPEED — Core Web Vitals <100ms', '#1F9268', 'rgba(255, 255, 255, 0.95)');
-          drawLayer(1.0, 20, '03 // EXPERIENCE — Micro-Interactions', '#7766C8', 'rgba(255, 255, 255, 0.95)');
-          drawLayer(0.8, -30, '02 // ARCHITECTURE — Next.js / TypeScript', '#315FCE', 'rgba(255, 255, 255, 0.95)');
-          drawLayer(0.6, -80, '01 // INTERFACE — Design System Tokens', '#168C87', 'rgba(255, 255, 255, 0.95)');
-
-          requestAnimationFrame(render);
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        render();
-      })();
+      // 2. Hero Stack Layers use pure HTML/CSS (no canvas script needed)
 
       // 3. Responsive Device Scaler
       const deviceButtons = document.querySelectorAll('.device-btn');
@@ -2650,5 +2727,6 @@
       });
     })();
   </script>
+  <script src="/responsive.js"></script>
 </body>
 </html>
