@@ -919,6 +919,74 @@
       }
     }
 
+    /* Executive Leadership Portrait Header */
+    .leader-profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1.25rem 1.5rem;
+    }
+
+    .leader-profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .leader-portrait-frame {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #fed7aa;
+      background: #fff7ed;
+      box-shadow: 0 8px 20px rgba(194, 65, 12, 0.14);
+    }
+
+    .leader-portrait-img,
+    .app-workspace .leader-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .leader-profile-meta {
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .leader-profile-header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .leader-profile-identity {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.9rem;
+        flex: none;
+      }
+      .leader-portrait-frame {
+        width: 108px;
+        height: 108px;
+      }
+      .leader-profile-meta .ws-kicker-badge {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .leader-profile-header .btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+      }
+    }
+
     /* Narrative Boxquote */
     .story-focus-quote {
       font-size: 1.15rem;
@@ -2242,32 +2310,39 @@
       <section class="ws-section" id="leadership-profile">
         <div class="ws-subhead-bar">07 / GOVERNANCE // CREATIVE DIRECTION</div>
         <div class="division-app-card" style="padding: 2.25rem; cursor: default;">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem;">
-            <div>
-              <div class="ws-kicker-badge">EXECUTIVE LEADERSHIP</div>
-              <h2 style="font-size: 1.85rem; font-weight: 800; color: var(--strong-text); margin: 0.35rem 0;">JOEL RUTHVIK</h2>
-              <div style="font-family: var(--tech-font); font-size: 0.785rem; font-weight: 700; color: var(--accent-copper); text-transform: uppercase;">
-                Founder &amp; Chairman &bull; Director — Ads &amp; Digital Media
+          <div class="leader-profile-header">
+            <div class="leader-profile-identity">
+              <div class="leader-portrait-frame">
+                <img src="images/jobraul.png" alt="Thummala Job Rahul" class="leader-portrait-img">
+              </div>
+              <div class="leader-profile-meta">
+                <div class="ws-kicker-badge">EXECUTIVE LEADERSHIP</div>
+                <h2 style="font-size: 1.85rem; font-weight: 800; color: var(--strong-text); margin: 0.35rem 0;">THUMMALA JOB RAHUL</h2>
+                <div style="font-family: var(--tech-font); font-size: 0.785rem; font-weight: 700; color: var(--accent-copper); text-transform: uppercase;">
+                  DIRECTOR &mdash; ADS &amp; DIGITAL MEDIA (TJR MEDIA) &bull; DOP, EDITOR &amp; MUSIC
+                </div>
               </div>
             </div>
             <button class="btn btn-copper" onclick="openMediaBriefModal()">Commission Studio</button>
           </div>
 
           <p style="font-size: 0.95rem; color: var(--secondary-text); line-height: 1.7; margin-top: 1.25rem; max-width: 780px;">
-            Joel Ruthvik oversees the complete creative direction and production pipeline for TJR Media, combining strategic business positioning with cinematic camera craft, narrative pacing, and digital campaign execution.
+            Thummala Job Rahul leads creative production and visual execution at TJR Media, bringing a multi-talented background as a cinematographer (DOP), cameraman, video editor, and music contributor across every video featured on this page. Alongside his media craft, he is a Biology and Computer Science educator with 5+ years of teaching experience combined with hands-on video shooting, editing, and post-production.
           </p>
 
           <blockquote class="story-focus-quote" style="margin-top: 1.25rem;">
-            Create with purpose. Execute with precision.
+            Educating with clarity. Capturing with vision. Editing with rhythm.
           </blockquote>
 
           <div class="div-card-chips" style="margin-top: 1.25rem; margin-bottom: 0;">
-            <span class="chip-tag">Creative Direction</span>
-            <span class="chip-tag">Production Planning</span>
-            <span class="chip-tag">Cinematography</span>
+            <span class="chip-tag">Director &mdash; Ads &amp; Digital Media</span>
+            <span class="chip-tag">Cinematography (DOP)</span>
+            <span class="chip-tag">Cameraman</span>
+            <span class="chip-tag">Video Editing</span>
+            <span class="chip-tag">Music &amp; Sound</span>
+            <span class="chip-tag">Biology &amp; Computer Educator (5+ Yrs)</span>
             <span class="chip-tag">Visual Storytelling</span>
             <span class="chip-tag">Post-Production</span>
-            <span class="chip-tag">Campaign Delivery</span>
           </div>
         </div>
       </section>
