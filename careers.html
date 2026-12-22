@@ -946,87 +946,344 @@
       border-bottom: 1px solid var(--surface-border-light);
     }
 
-    /* Search & Filter Toolbar */
+    /* Live Supabase Jobs Board Controls */
     .search-filter-panel {
       background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
-      padding: 1.35rem;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
       margin-top: 1.5rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
     }
 
-    .search-inputs-row {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr auto;
-      gap: 0.85rem;
+    .search-toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted-text);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.9rem 0.65rem 2.45rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      color: #0f172a;
+      font-family: var(--app-font);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .search-input:focus {
+      background: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .division-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       align-items: center;
     }
 
-    .filter-select, .search-input {
-      padding: 0.65rem 0.85rem;
-      background: var(--app-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 6px;
-      color: var(--strong-text);
-      font-family: var(--app-font);
-      font-size: 0.85rem;
-      outline: none;
-      transition: var(--transition);
-      width: 100%;
+    .division-pill {
+      padding: 0.42rem 0.88rem;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-family: var(--tech-font);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      line-height: 1.2;
     }
 
-    .filter-select:focus, .search-input:focus {
-      background: #FFFFFF;
-      border-color: var(--brand-blue);
-      box-shadow: 0 0 0 3px rgba(49, 95, 206, 0.15);
+    .division-pill:hover {
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      background: #eff6ff;
     }
 
-    /* Job Listings List */
+    .division-pill.active {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.2);
+    }
+
+    .jobs-results-meta {
+      font-family: var(--tech-font);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 1rem;
+    }
+
+    /* 2-Column Live Jobs Grid */
     .jobs-display-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      align-items: stretch;
     }
 
     .job-card-item {
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 10px;
-      padding: 1.65rem 1.85rem;
-      display: grid;
-      grid-template-columns: 2fr 1.5fr 1fr auto;
-      gap: 1.5rem;
-      align-items: center;
-      box-shadow: var(--shadow-card);
-      transition: var(--transition);
-      position: relative;
-    }
-
-    .job-card-item::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 3px;
-      background: var(--brand-blue);
-      opacity: 0.85;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid var(--job-accent, #1d4ed8);
+      border-radius: 12px;
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      min-width: 0;
     }
 
     .job-card-item:hover {
-      border-color: rgba(49, 95, 206, 0.35);
       transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
-      background: var(--card-bg-hover);
+      border-color: var(--job-accent, #1d4ed8);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
     }
 
-    .job-meta-tag {
+    .job-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .job-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .job-div-pill,
+    .job-type-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      font-family: var(--tech-font);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .job-div-pill {
+      background: var(--job-tint, #eff6ff);
+      border: 1px solid var(--job-border, #bfdbfe);
+      color: var(--job-accent, #1d4ed8);
+    }
+
+    .job-type-badge {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+    }
+
+    .job-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.28;
+      margin: 0;
+      overflow-wrap: break-word;
+    }
+
+    .job-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1rem;
+      font-size: 0.81rem;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .job-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .job-meta-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--job-accent, #1d4ed8);
+      flex-shrink: 0;
+    }
+
+    .job-skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .job-skill-chip {
+      padding: 0.22rem 0.56rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      font-family: var(--tech-font);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.25;
+    }
+
+    .job-desc-text {
+      font-size: 0.86rem;
+      line-height: 1.58;
+      color: #475569;
+      margin: 0;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+
+    .job-desc-text.clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .job-expand-btn {
+      align-self: flex-start;
+      border: none;
+      background: transparent;
+      color: var(--job-accent, #1d4ed8);
       font-family: var(--tech-font);
       font-size: 0.72rem;
-      color: var(--secondary-text);
-      margin-top: 0.25rem;
+      font-weight: 700;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .job-expand-btn:hover {
+      text-decoration: underline;
+    }
+
+    .job-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .job-posted-date {
+      font-family: var(--tech-font);
+      font-size: 0.71rem;
+      color: #64748b;
+    }
+
+    .job-apply-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.5rem 1.05rem;
+      border-radius: 8px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-family: var(--app-font);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid #1d4ed8;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .job-apply-btn:hover {
+      background: #1e40af;
+      border-color: #1e40af;
+      transform: translateY(-1px);
+    }
+
+    /* Loading Skeletons & Empty State */
+    @keyframes jobSkeletonShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .job-skeleton-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .job-sk-line {
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: jobSkeletonShimmer 1.35s infinite linear;
+    }
+
+    .job-empty-state {
+      grid-column: 1 / -1;
+      padding: 2.75rem 1.5rem;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .jobs-display-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .job-apply-btn {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      .division-pill {
+        min-height: 36px;
+      }
     }
 
     /* Stepper Nodes for Workflow */
@@ -1514,11 +1771,6 @@
       .grid-2-col, .grid-3-col, .grid-4-col, .grid-5-col, .grid-7-col, .app-section-grid {
         grid-template-columns: 1fr;
       }
-      .job-card-item {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
-      .search-inputs-row { grid-template-columns: 1fr; }
       .modal-container-box { padding: 2rem 1.5rem; }
       .topbar-search-trigger { width: 180px; }
       .app-workspace { padding: 1.5rem; }
@@ -2039,48 +2291,37 @@
         </div>
       </section>
 
-      <!-- ==================== 05. OPENINGS DATABASE & INTERACTIVE SEARCH ==================== -->
+      <!-- ==================== 05. OPEN POSITIONS / AVAILABLE JOBS (LIVE SUPABASE BOARD) ==================== -->
       <section class="ws-section" id="openings">
-        <div class="ws-subhead-bar">04 / OPPORTUNITIES // INTERACTIVE JOB SEARCH DATABASE</div>
-        <h2 class="ws-title">Current <span>Opportunities.</span></h2>
+        <div class="ws-subhead-bar">04 / OPPORTUNITIES // OPEN POSITIONS &amp; AVAILABLE JOBS</div>
+        <h2 class="ws-title">Open Positions &amp; <span>Available Jobs.</span></h2>
         <p class="ws-subtitle">
-          Explore roles currently active at TJR Tech. Filter by department, location model, or experience tier.
+          Browse active roles synced live from TJR Tech. Search by title, skills, or location, or filter by division.
         </p>
 
-        <!-- Search & Filter Controls Panel -->
+        <!-- Search & Division Filter Pills -->
         <div class="search-filter-panel">
-          <div class="search-inputs-row">
-            <input type="text" id="jobSearchInput" class="search-input" placeholder="Search by title, technology, keyword...">
-            
-            <select id="departmentFilter" class="filter-select">
-              <option value="">All Departments</option>
-              <option value="Technology">Technology</option>
-              <option value="Staffing">Staffing &amp; Recruitment</option>
-              <option value="Digital">Digital &amp; Creative</option>
-              <option value="Sales">Sales &amp; Business</option>
-              <option value="Operations">Operations</option>
-            </select>
+          <div class="search-toolbar-row">
+            <div class="search-input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="jobSearchInput" class="search-input" placeholder="Search by title, skills, or location...">
+            </div>
+            <button type="button" id="clearFiltersBtn" class="btn btn-secondary btn-sm" style="min-height: 44px;">Reset Filters</button>
+          </div>
 
-            <select id="workTypeFilter" class="filter-select">
-              <option value="">All Work Types</option>
-              <option value="Remote">Remote</option>
-              <option value="Hybrid">Hybrid</option>
-              <option value="On-Site">On-Site</option>
-            </select>
-
-            <select id="experienceFilter" class="filter-select">
-              <option value="">All Experience</option>
-              <option value="Senior">Senior Level</option>
-              <option value="Mid">Mid Level</option>
-              <option value="Early">Early Career</option>
-            </select>
-
-            <button id="clearFiltersBtn" class="btn btn-secondary btn-sm">Reset</button>
+          <div class="division-pills-row" id="divisionFilterBar" role="group" aria-label="Filter jobs by division">
+            <button type="button" class="division-pill active" data-division="All">All</button>
+            <button type="button" class="division-pill" data-division="US IT Staffing">US IT Staffing</button>
+            <button type="button" class="division-pill" data-division="US IT Bench Sales">US IT Bench Sales</button>
+            <button type="button" class="division-pill" data-division="Web Development">Web Development</button>
+            <button type="button" class="division-pill" data-division="Ads &amp; Digital Media">Ads &amp; Digital Media</button>
           </div>
         </div>
 
-        <!-- Dynamic Openings Rendered via CMS Architecture -->
-        <div class="jobs-display-list" id="jobsContainer"></div>
+        <div class="jobs-results-meta" id="jobsResultsMeta">Loading active openings...</div>
+
+        <!-- Live 2-Column Jobs Grid -->
+        <div class="jobs-display-list" id="jobsContainer" aria-live="polite"></div>
       </section>
 
       <!-- ==================== 06. SEVEN-STAGE HIRING PROCESS ==================== -->
@@ -2414,7 +2655,14 @@
   <!-- ==========================================================================
        MASTER CORE DATA & JAVASCRIPT CONTROLLER
        ========================================================================== -->
+  <!-- Official Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
+    const SUPABASE_URL = 'https://fogbugxgfbwrhkgeqdwz.supabase.co';
+    const SUPABASE_ANON_KEY = 'PASTE_YOUR_ANON_PUBLIC_KEY_HERE';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     (function () {
       'use strict';
 
@@ -2432,63 +2680,11 @@
         }
       };
 
-      // 2. Verified Job Database (CMS Structure)
-      const jobsDatabase = [
-        {
-          id: "job-01",
-          slug: "senior-devops-engineer",
-          title: "Senior DevOps Engineer",
-          department: "Technology",
-          location: "Hyderabad, India / Remote",
-          workType: "Remote",
-          employmentType: "Full-Time",
-          experience: "Senior (5+ Years)",
-          shortDescription: "Architect and maintain cloud infrastructure topologies, CI/CD pipelines, and automated deployment architectures across enterprise platforms.",
-          description: "TJR Tech is seeking a Senior DevOps Engineer to lead the design and execution of cloud infrastructure environments. In this role, you will work across containerization, automation, and infrastructure-as-code to support robust engineering roadmaps.",
-          responsibilities: [
-            "Architect and manage multi-region AWS infrastructure and container topologies using Kubernetes and Docker.",
-            "Develop, test, and maintain automated CI/CD pipelines ensuring high-reliability code deployment.",
-            "Write modular, reusable infrastructure-as-code scripts using Terraform.",
-            "Collaborate with development teams to optimize application performance, reliability, and security."
-          ],
-          requirements: [
-            "5+ years of production experience in DevOps, site reliability, or cloud infrastructure roles.",
-            "Hands-on depth with AWS cloud services, VPC configuration, IAM security, and ECS/EKS.",
-            "Demonstrated proficiency with Terraform, Docker, and Kubernetes.",
-            "Strong understanding of Linux systems administration and scripting (Bash/Python)."
-          ],
-          technologies: ["AWS", "Kubernetes", "Docker", "Terraform", "CI/CD", "Linux", "Python"],
-          status: "OPEN",
-          publishedAt: "2026-08-15"
-        },
-        {
-          id: "job-02",
-          slug: "us-it-recruitment-lead",
-          title: "US IT Recruitment Lead",
-          department: "Staffing",
-          location: "Hyderabad, India",
-          workType: "On-Site",
-          employmentType: "Full-Time",
-          experience: "Senior (4+ Years)",
-          shortDescription: "Lead technical candidate sourcing, profile screening, and vendor coordination across US staffing workflows.",
-          description: "We are looking for an experienced US IT Recruitment Lead to coordinate candidate sourcing, profile positioning, and interview pipelines within the US technology staffing ecosystem.",
-          responsibilities: [
-            "Source, screen, and qualify senior technical candidates for US enterprise requirements across W-2 and C2C models.",
-            "Coordinate candidate submissions, client interview schedules, and candidate feedback loops.",
-            "Review candidate employment authorization eligibility (OPT/STEM, H-1B, GC, Citizen).",
-            "Maintain organized documentation and relationship pipelines across vendor channels."
-          ],
-          requirements: [
-            "4+ years of documented experience in full-lifecycle US IT recruitment.",
-            "Comprehensive understanding of US tax terms (W-2, 1099, C2C) and work-authorization frameworks.",
-            "Fluent professional English communication skills for client and candidate correspondence.",
-            "Demonstrated ability to assess technical competence across modern software engineering stacks."
-          ],
-          technologies: ["US IT Staffing", "W-2", "C2C", "Technical Recruiting", "ATS Platforms"],
-          status: "OPEN",
-          publishedAt: "2026-08-20"
-        }
-      ];
+      // 2. Live Jobs State (Fetched from Supabase public.jobs)
+      let liveJobsDatabase = [];
+      let selectedDivision = 'All';
+      let jobsLoaded = false;
+      let jobsFetchError = null;
 
       // Submenu Toggle Engine
       window.toggleSidebarMenu = function (menuId, toggleBtnId) {
@@ -2540,8 +2736,7 @@
         { title: 'Portfolio Showcase', tag: 'Page', href: 'portfolio.html' },
         { title: 'Insights', tag: 'Page', href: 'insights.html' },
         { title: 'Careers at TJR Tech', tag: 'Page', href: 'careers.html' },
-        { title: 'Senior DevOps Engineer', tag: 'Job', role: 'senior-devops-engineer' },
-        { title: 'US IT Recruitment Lead', tag: 'Job', role: 'us-it-recruitment-lead' },
+        { title: 'Open Positions / Available Jobs', tag: 'Section', href: '#openings' },
         { title: 'Candidate Profile Intake', tag: 'Section', href: '#general-intake' },
         { title: '7-Stage Hiring Process', tag: 'Section', href: '#how-we-hire' },
         { title: 'Contact', tag: 'Page', href: 'contact.html' }
@@ -2615,162 +2810,393 @@
         }, { passive: true });
       }
 
-      // 3. Job Search & Filtering Engine
+      // 3. Live Supabase Jobs Board Engine (Safe DOM Rendering)
       const jobsContainer = document.getElementById('jobsContainer');
       const jobSearchInput = document.getElementById('jobSearchInput');
-      const deptFilter = document.getElementById('departmentFilter');
-      const workFilter = document.getElementById('workTypeFilter');
-      const expFilter = document.getElementById('experienceFilter');
+      const divisionFilterBar = document.getElementById('divisionFilterBar');
       const clearBtn = document.getElementById('clearFiltersBtn');
+      const jobsResultsMeta = document.getElementById('jobsResultsMeta');
+
+      const DISCIPLINE_TO_DIVISION = {
+        Technology: 'Web Development',
+        Staffing: 'US IT Staffing',
+        Digital: 'Ads & Digital Media',
+        Sales: 'US IT Bench Sales',
+        Operations: 'All'
+      };
+
+      function getDivisionTheme(division) {
+        switch (division) {
+          case 'US IT Bench Sales':
+            return { accent: '#0f766e', tint: '#f0fdfa', border: '#99f6e4' };
+          case 'Web Development':
+            return { accent: '#4f46e5', tint: '#eef2ff', border: '#c7d2fe' };
+          case 'Ads & Digital Media':
+            return { accent: '#c2410c', tint: '#fff7ed', border: '#fed7aa' };
+          default:
+            return { accent: '#1d4ed8', tint: '#eff6ff', border: '#bfdbfe' };
+        }
+      }
+
+      function formatJobDate(isoString) {
+        if (!isoString) return 'Recently posted';
+        const d = new Date(isoString);
+        if (Number.isNaN(d.getTime())) return 'Recently posted';
+        return 'Posted ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function buildSafeApplyLink(rawUrl, jobTitle) {
+        const trimmed = (rawUrl || '').trim();
+        if (!trimmed) {
+          return { href: '#general-intake', external: false, label: 'Apply Now' };
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (emailRegex.test(trimmed)) {
+          const subject = encodeURIComponent('Application: ' + (jobTitle || 'TJR Tech Role'));
+          return { href: 'mailto:' + trimmed + '?subject=' + subject, external: false, label: 'Apply Now' };
+        }
+        if (trimmed.toLowerCase().startsWith('mailto:')) {
+          const emailPart = trimmed.slice(7).split('?')[0].trim();
+          if (emailRegex.test(emailPart)) {
+            return { href: trimmed, external: false, label: 'Apply Now' };
+          }
+          return { href: '#general-intake', external: false, label: 'Apply Now' };
+        }
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return { href: parsed.href, external: true, label: 'Apply Now' };
+          }
+        } catch {
+          return { href: '#general-intake', external: false, label: 'Apply Now' };
+        }
+        return { href: '#general-intake', external: false, label: 'Apply Now' };
+      }
+
+      function createMetaIcon(type) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+
+        if (type === 'location') {
+          const p = document.createElementNS(ns, 'path');
+          p.setAttribute('d', 'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z');
+          const c = document.createElementNS(ns, 'circle');
+          c.setAttribute('cx', '12');
+          c.setAttribute('cy', '10');
+          c.setAttribute('r', '3');
+          svg.appendChild(p);
+          svg.appendChild(c);
+        } else {
+          const r = document.createElementNS(ns, 'rect');
+          r.setAttribute('x', '2');
+          r.setAttribute('y', '7');
+          r.setAttribute('width', '20');
+          r.setAttribute('height', '14');
+          r.setAttribute('rx', '2');
+          const p = document.createElementNS(ns, 'path');
+          p.setAttribute('d', 'M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16');
+          svg.appendChild(r);
+          svg.appendChild(p);
+        }
+        return svg;
+      }
+
+      function renderSkeletons() {
+        jobsContainer.innerHTML = '';
+        jobsResultsMeta.textContent = 'Loading active openings...';
+        for (let i = 0; i < 4; i++) {
+          const sk = document.createElement('div');
+          sk.className = 'job-skeleton-card';
+          [38, 72, 52, 92].forEach(w => {
+            const line = document.createElement('div');
+            line.className = 'job-sk-line';
+            line.style.width = w + '%';
+            sk.appendChild(line);
+          });
+          jobsContainer.appendChild(sk);
+        }
+      }
+
+      function syncDivisionPills() {
+        if (!divisionFilterBar) return;
+        divisionFilterBar.querySelectorAll('.division-pill').forEach(btn => {
+          const divVal = btn.getAttribute('data-division') || 'All';
+          btn.classList.toggle('active', divVal === selectedDivision);
+        });
+      }
 
       window.setDepartmentFilter = function (dept) {
-        if (deptFilter) deptFilter.value = dept;
+        selectedDivision = DISCIPLINE_TO_DIVISION[dept] || 'All';
+        syncDivisionPills();
         renderJobs();
         const openingsEl = document.getElementById('openings');
         if (openingsEl) openingsEl.scrollIntoView({ behavior: 'smooth' });
       };
 
+      function renderEmptyState(message) {
+        const box = document.createElement('div');
+        box.className = 'job-empty-state';
+
+        const kicker = document.createElement('div');
+        kicker.className = 'ws-kicker-badge';
+        kicker.style.marginBottom = '0.6rem';
+        kicker.textContent = 'OPENINGS BOARD';
+
+        const h3 = document.createElement('h3');
+        h3.style.color = '#0f172a';
+        h3.style.fontSize = '1.22rem';
+        h3.style.fontWeight = '800';
+        h3.style.marginBottom = '0.45rem';
+        h3.textContent = 'No Open Positions Found';
+
+        const p = document.createElement('p');
+        p.style.color = '#475569';
+        p.style.maxWidth = '520px';
+        p.style.margin = '0 auto 1.35rem';
+        p.style.fontSize = '0.9rem';
+        p.textContent = message;
+
+        const cta = document.createElement('a');
+        cta.href = '#general-intake';
+        cta.className = 'btn btn-primary btn-sm';
+        cta.style.minHeight = '42px';
+        cta.textContent = 'Submit Your Profile';
+
+        box.appendChild(kicker);
+        box.appendChild(h3);
+        box.appendChild(p);
+        box.appendChild(cta);
+        jobsContainer.appendChild(box);
+      }
+
       function renderJobs() {
-        const query = jobSearchInput.value.toLowerCase().trim();
-        const selectedDept = deptFilter.value;
-        const selectedWork = workFilter.value;
-        const selectedExp = expFilter.value;
+        if (!jobsLoaded) return;
+        const query = (jobSearchInput.value || '').toLowerCase().trim();
 
-        const openJobs = jobsDatabase.filter(j => j.status === 'OPEN');
-
-        const filtered = openJobs.filter(job => {
-          const matchesSearch = query === '' || 
-            job.title.toLowerCase().includes(query) || 
-            job.shortDescription.toLowerCase().includes(query) ||
-            job.technologies.some(t => t.toLowerCase().includes(query));
-
-          const matchesDept = !selectedDept || job.department === selectedDept;
-          const matchesWork = !selectedWork || job.workType === selectedWork;
-          const matchesExp = !selectedExp || job.experience.includes(selectedExp);
-
-          return matchesSearch && matchesDept && matchesWork && matchesExp;
+        const filtered = liveJobsDatabase.filter(job => {
+          const matchesDivision = selectedDivision === 'All' || job.division === selectedDivision;
+          if (!matchesDivision) return false;
+          if (!query) return true;
+          const titleText = (job.title || '').toLowerCase();
+          const skillsText = (job.skills || '').toLowerCase();
+          const locText = (job.location || '').toLowerCase();
+          return titleText.includes(query) || skillsText.includes(query) || locText.includes(query);
         });
 
         jobsContainer.innerHTML = '';
 
+        if (jobsFetchError) {
+          jobsResultsMeta.textContent = 'Live jobs feed unavailable';
+          renderEmptyState('No open positions match your filter right now — submit your profile directly below.');
+          return;
+        }
+
+        const label = filtered.length === 1 ? '1 live position' : filtered.length + ' live positions';
+        jobsResultsMeta.textContent = 'Showing ' + label + (selectedDivision !== 'All' ? ' in ' + selectedDivision : '');
+
         if (filtered.length === 0) {
-          jobsContainer.innerHTML = `
-            <div style="padding: 3rem; background: var(--card-bg); border: 1px dashed var(--surface-border); border-radius: 10px; text-align: center;">
-              <div class="ws-kicker-badge" style="margin-bottom: 0.5rem;">STATUS: REAL-TIME</div>
-              <h3 style="color: var(--strong-text); font-size: 1.3rem; margin-bottom: 0.5rem;">No Matching Vacancies Found</h3>
-              <p style="color: var(--secondary-text); max-width: 500px; margin: 0 auto 1.5rem auto; font-size: 0.875rem;">
-                No open roles match your current search criteria. You can submit your candidate profile for consideration when relevant opportunities arise.
-              </p>
-              <a href="#general-intake" class="btn btn-primary btn-sm">Submit Candidate Profile</a>
-            </div>
-          `;
+          renderEmptyState('No open positions match your filter right now — submit your profile directly below.');
           return;
         }
 
         filtered.forEach(job => {
-          const card = document.createElement('div');
+          const theme = getDivisionTheme(job.division);
+          const card = document.createElement('article');
           card.className = 'job-card-item';
-          card.innerHTML = `
-            <div>
-              <span class="chip-tag" style="background: var(--soft-blue-surface); color: var(--brand-blue); font-size: 0.65rem;">${job.department.toUpperCase()}</span>
-              <h3 style="color: var(--strong-text); font-size: 1.25rem; font-weight: 800; margin-top: 0.35rem;">${job.title}</h3>
-              <p style="color: var(--secondary-text); font-size: 0.85rem; margin-top: 0.35rem; line-height: 1.5;">${job.shortDescription}</p>
-            </div>
-            <div>
-              <div style="font-size: 0.85rem; color: var(--strong-text); font-weight: 700;">${job.location}</div>
-              <div class="job-meta-tag">${job.workType} &bull; ${job.employmentType}</div>
-            </div>
-            <div>
-              <span class="chip-tag">${job.experience}</span>
-            </div>
-            <div>
-              <button class="btn btn-secondary btn-sm view-role-trigger" data-slug="${job.slug}">View Details &rarr;</button>
-            </div>
-          `;
+          card.style.setProperty('--job-accent', theme.accent);
+          card.style.setProperty('--job-tint', theme.tint);
+          card.style.setProperty('--job-border', theme.border);
+
+          const top = document.createElement('div');
+          top.className = 'job-card-top';
+
+          const badges = document.createElement('div');
+          badges.className = 'job-card-badges';
+
+          const divPill = document.createElement('span');
+          divPill.className = 'job-div-pill';
+          divPill.textContent = job.division || 'Open Role';
+          badges.appendChild(divPill);
+
+          if (job.job_type) {
+            const typeBadge = document.createElement('span');
+            typeBadge.className = 'job-type-badge';
+            typeBadge.textContent = job.job_type;
+            badges.appendChild(typeBadge);
+          }
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'job-card-title';
+          titleEl.textContent = job.title || 'Untitled Position';
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'job-meta-row';
+
+          if (job.location) {
+            const locItem = document.createElement('span');
+            locItem.className = 'job-meta-item';
+            locItem.appendChild(createMetaIcon('location'));
+            const locTxt = document.createElement('span');
+            locTxt.textContent = job.location;
+            locItem.appendChild(locTxt);
+            metaRow.appendChild(locItem);
+          }
+
+          if (job.experience) {
+            const expItem = document.createElement('span');
+            expItem.className = 'job-meta-item';
+            expItem.appendChild(createMetaIcon('briefcase'));
+            const expTxt = document.createElement('span');
+            expTxt.textContent = job.experience;
+            expItem.appendChild(expTxt);
+            metaRow.appendChild(expItem);
+          }
+
+          top.appendChild(badges);
+          top.appendChild(titleEl);
+          if (metaRow.childNodes.length > 0) top.appendChild(metaRow);
+
+          const skillItems = (job.skills || '')
+            .split(',')
+            .map(s => s.trim())
+            .filter(Boolean);
+          if (skillItems.length > 0) {
+            const skillsRow = document.createElement('div');
+            skillsRow.className = 'job-skills-row';
+            skillItems.forEach(skill => {
+              const chip = document.createElement('span');
+              chip.className = 'job-skill-chip';
+              chip.textContent = skill;
+              skillsRow.appendChild(chip);
+            });
+            top.appendChild(skillsRow);
+          }
+
+          if (job.description) {
+            const descEl = document.createElement('p');
+            descEl.className = 'job-desc-text';
+            descEl.textContent = job.description;
+            const isLong = job.description.length > 170;
+            if (isLong) {
+              descEl.classList.add('clamped');
+            }
+            top.appendChild(descEl);
+
+            if (isLong) {
+              const expandBtn = document.createElement('button');
+              expandBtn.type = 'button';
+              expandBtn.className = 'job-expand-btn';
+              expandBtn.textContent = 'Read more';
+              expandBtn.addEventListener('click', () => {
+                const clamped = descEl.classList.toggle('clamped');
+                expandBtn.textContent = clamped ? 'Read more' : 'Show less';
+              });
+              top.appendChild(expandBtn);
+            }
+          }
+
+          const footer = document.createElement('div');
+          footer.className = 'job-card-footer';
+
+          const dateEl = document.createElement('span');
+          dateEl.className = 'job-posted-date';
+          dateEl.textContent = formatJobDate(job.created_at);
+
+          const applyMeta = buildSafeApplyLink(job.apply_url, job.title);
+          const applyLink = document.createElement('a');
+          applyLink.className = 'job-apply-btn';
+          applyLink.href = applyMeta.href;
+          applyLink.textContent = applyMeta.label + ' →';
+          if (applyMeta.external) {
+            applyLink.target = '_blank';
+            applyLink.rel = 'noopener noreferrer';
+          }
+
+          footer.appendChild(dateEl);
+          footer.appendChild(applyLink);
+
+          card.appendChild(top);
+          card.appendChild(footer);
           jobsContainer.appendChild(card);
         });
+      }
 
-        document.querySelectorAll('.view-role-trigger').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const slug = btn.getAttribute('data-slug');
-            openJobDetail(slug);
+      async function loadLiveJobs() {
+        renderSkeletons();
+        jobsFetchError = null;
+
+        if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes('PASTE_YOUR_ANON')) {
+          jobsLoaded = true;
+          liveJobsDatabase = [];
+          renderJobs();
+          return;
+        }
+
+        try {
+          const { data, error } = await supabaseClient
+            .from('jobs')
+            .select('*')
+            .eq('is_active', true)
+            .order('created_at', { ascending: false });
+
+          if (error) {
+            jobsFetchError = error;
+            liveJobsDatabase = [];
+          } else {
+            liveJobsDatabase = Array.isArray(data) ? data : [];
+          }
+        } catch (err) {
+          jobsFetchError = err;
+          liveJobsDatabase = [];
+        } finally {
+          jobsLoaded = true;
+          renderJobs();
+        }
+      }
+
+      if (jobSearchInput) {
+        jobSearchInput.addEventListener('input', renderJobs);
+      }
+
+      if (divisionFilterBar) {
+        divisionFilterBar.querySelectorAll('.division-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            selectedDivision = pill.getAttribute('data-division') || 'All';
+            syncDivisionPills();
+            renderJobs();
           });
         });
       }
 
-      jobSearchInput.addEventListener('input', renderJobs);
-      deptFilter.addEventListener('change', renderJobs);
-      workFilter.addEventListener('change', renderJobs);
-      expFilter.addEventListener('change', renderJobs);
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          jobSearchInput.value = '';
+          selectedDivision = 'All';
+          syncDivisionPills();
+          renderJobs();
+        });
+      }
 
-      clearBtn.addEventListener('click', () => {
-        jobSearchInput.value = '';
-        deptFilter.value = '';
-        workFilter.value = '';
-        expFilter.value = '';
-        renderJobs();
-      });
+      loadLiveJobs();
 
-      renderJobs();
-
-      // 4. Job Detail Modal View Handlers
+      // 4. Legacy Modal Close Safety (kept intact if triggered)
       const jobModal = document.getElementById('jobDetailModal');
       const closeJobModalBtn = document.getElementById('closeJobDetailBtn');
-      const applyForJobBtn = document.getElementById('applyForJobBtn');
 
-      window.openJobDetail = function (slug) {
-        const job = jobsDatabase.find(j => j.slug === slug);
-        if (!job) return;
-
-        document.getElementById('modalJobDepartment').textContent = job.department.toUpperCase();
-        document.getElementById('modalJobTitle').textContent = job.title;
-        document.getElementById('modalJobLocation').textContent = job.location;
-        document.getElementById('modalJobWorkType').textContent = job.workType;
-        document.getElementById('modalJobEmploymentType').textContent = job.employmentType;
-        document.getElementById('modalJobExperience').textContent = job.experience;
-        document.getElementById('modalJobDesc').textContent = job.description;
-
-        const respList = document.getElementById('modalJobResp');
-        respList.innerHTML = '';
-        job.responsibilities.forEach(r => {
-          const li = document.createElement('li');
-          li.textContent = r;
-          respList.appendChild(li);
-        });
-
-        const reqList = document.getElementById('modalJobReq');
-        reqList.innerHTML = '';
-        job.requirements.forEach(r => {
-          const li = document.createElement('li');
-          li.textContent = r;
-          reqList.appendChild(li);
-        });
-
-        const techWrap = document.getElementById('modalJobTech');
-        techWrap.innerHTML = '';
-        job.technologies.forEach(t => {
-          const span = document.createElement('span');
-          span.className = 'chip-tag';
-          span.textContent = t;
-          techWrap.appendChild(span);
-        });
-
-        applyForJobBtn.onclick = () => {
-          closeJobDetail();
-          const targetArea = document.getElementById('appArea');
-          if (targetArea) {
-            targetArea.value = job.department === 'Technology' ? 'Technology' : 'Staffing';
-          }
-          const intakeEl = document.getElementById('general-intake');
-          if (intakeEl) intakeEl.scrollIntoView({ behavior: 'smooth' });
-        };
-
-        jobModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+      window.openJobDetail = function () {
+        const openingsEl = document.getElementById('openings');
+        if (openingsEl) openingsEl.scrollIntoView({ behavior: 'smooth' });
       };
 
       window.closeJobDetail = function () {
-        jobModal.classList.remove('active');
+        if (jobModal) jobModal.classList.remove('active');
         document.body.style.overflow = '';
       };
 

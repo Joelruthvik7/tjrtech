@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Jobs Admin Dashboard — TJR TECH</title>
+  <meta name="description" content="Private TJR TECH administrator dashboard for posting and managing live job openings.">
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --app-bg: #F3F6FA;
+      --workspace-bg: #F8FAFD;
+      --card-bg: #FFFFFF;
+      --surface-border: #e2e8f0;
+      --surface-border-light: #edf2f7;
+
+      --brand-blue: #1d4ed8;
+      --brand-blue-deep: #1e40af;
+      --brand-blue-soft: #eff6ff;
+      --brand-blue-border: #bfdbfe;
+
+      --strong-text: #0f172a;
+      --body-text: #334155;
+      --secondary-text: #475569;
+      --muted-text: #64748b;
+
+      --emerald: #0f766e;
+      --emerald-soft: #f0fdfa;
+      --emerald-border: #99f6e4;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --orange: #c2410c;
+      --orange-soft: #fff7ed;
+      --orange-border: #fed7aa;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+
+      --topbar-height: 64px;
+      --sidebar-width: 256px;
+      --right-panel-width: 330px;
+      --app-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --tech-font: 'Space Grotesk', monospace;
+      --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--app-bg);
+      color: var(--strong-text);
+      font-family: var(--app-font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ==================== UTILITY ==================== */
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.05rem;
+      border-radius: 8px;
+      font-family: var(--app-font);
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-blue-deep);
+      border-color: var(--brand-blue-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--strong-text);
+      border-color: var(--surface-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: #ffffff;
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .btn-danger-solid:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.78rem;
+      font-size: 0.78rem;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--surface-border);
+      background: #ffffff;
+      color: var(--strong-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--brand-blue-soft);
+      border-color: var(--brand-blue-border);
+      color: var(--brand-blue);
+    }
+
+    /* ==================== LOGIN GATE ==================== */
+    .login-gate {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      background-color: var(--workspace-bg);
+      background-image:
+        linear-gradient(to right, rgba(203, 213, 225, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.35) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--surface-border);
+      border-top: 3px solid var(--brand-blue);
+      border-radius: 14px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .login-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--surface-border);
+    }
+
+    .login-brand-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--strong-text);
+      line-height: 1.2;
+    }
+
+    .login-brand-sub {
+      font-family: var(--tech-font);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+    }
+
+    .login-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--brand-blue-soft);
+      border: 1px solid var(--brand-blue-border);
+      font-family: var(--tech-font);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--brand-blue);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .login-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--strong-text);
+      margin-bottom: 0.35rem;
+    }
+
+    .login-desc {
+      font-size: 0.87rem;
+      color: var(--secondary-text);
+      margin-bottom: 1.5rem;
+      line-height: 1.55;
+    }
+
+    .login-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--secondary-text);
+      text-decoration: none;
+    }
+
+    .login-back-link:hover {
+      color: var(--brand-blue);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .form-input {
+      padding-right: 4rem;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted-text);
+      font-family: var(--tech-font);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.45rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .password-toggle-btn:hover {
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+    }
+
+    /* ==================== ALERTS ==================== */
+    .alert-box {
+      padding: 0.78rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      border: 1px solid transparent;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: #991b1b;
+    }
+
+    .alert-success {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #115e59;
+    }
+
+    .alert-info {
+      background: var(--brand-blue-soft);
+      border-color: var(--brand-blue-border);
+      color: #1e3a8a;
+    }
+
+    /* ==================== FORMS ==================== */
+    .form-group {
+      margin-bottom: 1rem;
+      min-width: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--tech-font);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--strong-text);
+      margin-bottom: 0.38rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.62rem 0.85rem;
+      background: #ffffff;
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      color: var(--strong-text);
+      font-family: var(--app-font);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .form-textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .form-hint {
+      font-size: 0.74rem;
+      color: var(--muted-text);
+      margin-top: 0.28rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem 1rem;
+    }
+
+    /* ==================== 3-COLUMN ADMIN SHELL ==================== */
+    .app-shell {
+      display: grid;
+      height: 100vh;
+      width: 100%;
+      grid-template-rows: var(--topbar-height) 1fr;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--right-panel-width);
+      grid-template-areas:
+        "topbar topbar topbar"
+        "sidebar workspace panel";
+      transition: grid-template-columns 0.24s var(--ease);
+      overflow: hidden;
+    }
+
+    .app-shell.panel-collapsed {
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr) 0px;
+    }
+
+    .app-shell.panel-collapsed .app-right-panel {
+      display: none;
+    }
+
+    /* Topbar */
+    .app-topbar {
+      grid-area: topbar;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      background: #ffffff;
+      border-bottom: 1px solid var(--surface-border);
+      z-index: 200;
+      gap: 0.75rem;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--strong-text);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--surface-border);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      font-family: var(--tech-font);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+    }
+
+    .telemetry-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.68rem;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      font-family: var(--tech-font);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+
+    /* Sidebar */
+    .app-sidebar {
+      grid-area: sidebar;
+      background: #ffffff;
+      border-right: 1px solid var(--surface-border);
+      padding: 1.25rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      gap: 1.25rem;
+    }
+
+    .nav-group-title {
+      font-family: var(--tech-font);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted-text);
+      padding: 0 0.6rem;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+
+    .nav-item-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.56rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--secondary-text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-item-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .nav-item-btn:hover {
+      background: #f1f5f9;
+      color: var(--strong-text);
+    }
+
+    .nav-item-btn.active {
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      border-color: var(--brand-blue-border);
+      font-weight: 700;
+    }
+
+    .sidebar-footer-card {
+      background: var(--workspace-bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+
+    .sf-label {
+      font-family: var(--tech-font);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-text);
+    }
+
+    .sf-email {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--strong-text);
+      margin-top: 0.2rem;
+      overflow-wrap: anywhere;
+    }
+
+    /* Main Workspace */
+    .app-workspace {
+      grid-area: workspace;
+      background: var(--workspace-bg);
+      overflow-y: auto;
+      padding: 1.75rem 2rem 3rem;
+      min-width: 0;
+    }
+
+    .ws-section {
+      margin-bottom: 2rem;
+      max-width: 1040px;
+      width: 100%;
+    }
+
+    .ws-subhead {
+      font-family: var(--tech-font);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brand-blue);
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    .page-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .page-title {
+      font-size: clamp(1.45rem, 2.3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--strong-text);
+      line-height: 1.2;
+    }
+
+    .page-subtitle {
+      font-size: 0.9rem;
+      color: var(--secondary-text);
+      margin-top: 0.25rem;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--surface-border);
+      border-top: 3px solid var(--stat-accent, var(--brand-blue));
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .stat-card--blue { --stat-accent: #1d4ed8; }
+    .stat-card--emerald { --stat-accent: #0f766e; }
+    .stat-card--slate { --stat-accent: #64748b; }
+
+    .stat-label {
+      font-family: var(--tech-font);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-text);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--strong-text);
+      letter-spacing: -0.02em;
+      margin-top: 0.25rem;
+      line-height: 1.1;
+    }
+
+    /* Panels / Cards */
+    .panel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 1.5rem 1.6rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid var(--surface-border-light);
+    }
+
+    .panel-card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--strong-text);
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-family: var(--tech-font);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--brand-blue-soft);
+      border: 1px solid var(--brand-blue-border);
+      color: var(--brand-blue);
+    }
+
+    .mode-pill.editing {
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+      color: var(--orange);
+    }
+
+    .form-actions-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+    }
+
+    /* Manage Jobs Controls & List */
+    .jobs-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .status-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-pill {
+      padding: 0.36rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--surface-border);
+      background: #ffffff;
+      color: var(--secondary-text);
+      font-family: var(--tech-font);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--brand-blue-border);
+      color: var(--brand-blue);
+    }
+
+    .filter-pill.active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .admin-jobs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .admin-job-card {
+      background: #ffffff;
+      border: 1px solid var(--surface-border);
+      border-left: 3.5px solid var(--div-accent, var(--brand-blue));
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+      min-width: 0;
+    }
+
+    .admin-job-card:hover {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .admin-job-card.is-closed {
+      opacity: 0.82;
+      background: #f8fafc;
+    }
+
+    .admin-job-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+    }
+
+    .admin-job-info {
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .admin-job-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .div-badge,
+    .status-badge,
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-family: var(--tech-font);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      border: 1px solid var(--surface-border);
+      background: #f8fafc;
+      color: var(--secondary-text);
+    }
+
+    .div-badge--staffing { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .div-badge--bench { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
+    .div-badge--web { background: #eef2ff; border-color: #c7d2fe; color: #4f46e5; }
+    .div-badge--media { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+
+    .status-badge--live {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    .status-badge--closed {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+
+    .admin-job-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--strong-text);
+      line-height: 1.3;
+      overflow-wrap: break-word;
+    }
+
+    .admin-job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--secondary-text);
+    }
+
+    .admin-job-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--secondary-text);
+    }
+
+    .empty-state h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--strong-text);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Loading Skeleton */
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skeleton-card {
+      height: 112px;
+      border-radius: 10px;
+      border: 1px solid var(--surface-border);
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.35s infinite linear;
+    }
+
+    /* Right Inspector Panel */
+    .app-right-panel {
+      grid-area: panel;
+      background: #ffffff;
+      border-left: 1px solid var(--surface-border);
+      padding: 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--surface-border-light);
+    }
+
+    .panel-eyebrow {
+      font-family: var(--tech-font);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brand-blue);
+      text-transform: uppercase;
+    }
+
+    .panel-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--strong-text);
+      margin-top: 0.2rem;
+    }
+
+    .inspector-box {
+      background: var(--workspace-bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .preview-card {
+      background: #ffffff;
+      border: 1px solid var(--surface-border);
+      border-top: 3px solid var(--brand-blue);
+      border-radius: 9px;
+      padding: 0.95rem;
+      margin-top: 0.5rem;
+    }
+
+    .preview-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--strong-text);
+      margin: 0.4rem 0 0.25rem;
+      overflow-wrap: break-word;
+    }
+
+    .preview-meta {
+      font-size: 0.76rem;
+      color: var(--secondary-text);
+    }
+
+    .preview-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+      margin-top: 0.6rem;
+    }
+
+    .preview-chip {
+      padding: 0.16rem 0.48rem;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid var(--surface-border);
+      font-family: var(--tech-font);
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--secondary-text);
+    }
+
+    /* Delete Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 400;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--strong-text);
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: var(--secondary-text);
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+      .app-shell {
+        height: 100dvh;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      .stat-card {
+        padding: 0.9rem 0.85rem;
+      }
+
+      .stat-value {
+        font-size: 1.55rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .login-card {
+        padding: 1.6rem 1.25rem;
+      }
+
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-card {
+        padding: 1.2rem 1rem;
+      }
+
+      .admin-job-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+      }
+
+      .admin-job-actions .btn {
+        min-height: 44px;
+        width: 100%;
+      }
+
+      .admin-job-actions .btn-danger {
+        grid-column: span 2;
+      }
+
+      .form-actions-row .btn,
+      .modal-actions .btn {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      #signOutBtn {
+        display: inline-flex !important;
+        padding: 0.42rem 0.7rem;
+        font-size: 0.75rem;
+        min-height: 40px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/responsive.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       AUTH GATE — LOGIN CARD (SHOWN WHEN LOGGED OUT)
+       ========================================================================== -->
+  <main class="login-gate" id="loginGate">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/favicon.png" alt="TJR TECH Logo">
+        <div>
+          <div class="login-brand-name">TJR TECH</div>
+          <div class="login-brand-sub">Jobs Administration</div>
+        </div>
+      </div>
+
+      <span class="login-eyebrow">Restricted Access</span>
+      <h1 class="login-title">Admin Sign In</h1>
+      <p class="login-desc">Sign in with your authorized TJR TECH administrator account to post, edit, close, or remove openings on the live careers board.</p>
+
+      <div class="alert-box alert-error hidden" id="loginError" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input class="form-input" type="email" id="loginEmail" autocomplete="email" required placeholder="admin@tjrtech.in">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input class="form-input" type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter your password">
+            <button type="button" class="password-toggle-btn" id="togglePasswordBtn" aria-label="Show password">SHOW</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width: 100%; min-height: 44px; margin-top: 0.25rem;">
+          Sign In
+        </button>
+      </form>
+
+      <a href="careers.html" class="login-back-link">&larr; Back to public Careers page</a>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       AUTHENTICATED 3-COLUMN ADMIN SHELL
+       ========================================================================== -->
+  <div class="app-shell hidden" id="appShell">
+
+    <!-- TOP BAR -->
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="mobileMenuToggle" style="display: none;" aria-label="Toggle Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <a class="brand-id" href="admin.html">
+          <div class="brand-mark">
+            <img src="/favicon.png" alt="TJR TECH Logo">
+          </div>
+          <div class="brand-title-wrap">
+            <span class="brand-title">TJR TECH</span>
+            <span class="brand-tagline">Jobs Admin</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <div class="telemetry-chip">
+          <span class="pulse-dot"></span>
+          <span>SUPABASE JOBS LIVE</span>
+        </div>
+
+        <a href="careers.html" class="btn btn-secondary btn-sm">View Careers</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="signOutBtn">Sign Out</button>
+
+        <button class="icon-btn" id="togglePanelBtn" title="Toggle Inspector Panel" aria-label="Toggle Inspector Panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div>
+        <div class="nav-group-title">ADMIN WORKSPACE</div>
+        <ul class="nav-menu">
+          <li>
+            <a href="#statsSection" class="nav-item-btn active">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Overview &amp; Stats</span>
+            </a>
+          </li>
+          <li>
+            <a href="#jobFormSection" class="nav-item-btn">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span>Post / Edit Job</span>
+            </a>
+          </li>
+          <li>
+            <a href="#manageJobsSection" class="nav-item-btn">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>Manage Posted Jobs</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-group-title" style="margin-top: 1.5rem;">PUBLIC SITE</div>
+        <ul class="nav-menu">
+          <li>
+            <a href="careers.html" class="nav-item-btn">
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              <span>Live Careers Board</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html" class="nav-item-btn">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Home Dashboard</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer-card">
+        <div class="sf-label">Signed In As</div>
+        <div class="sf-email" id="adminEmailLabel">—</div>
+      </div>
+    </aside>
+
+    <!-- CENTRAL WORKSPACE -->
+    <main class="app-workspace" id="mainWorkspace">
+
+      <!-- SECTION 1: STATS -->
+      <section class="ws-section" id="statsSection">
+        <div class="ws-subhead">01 / OVERVIEW // LIVE JOB INVENTORY</div>
+        <div class="page-header-row">
+          <div>
+            <h1 class="page-title">Jobs Manager Dashboard</h1>
+            <p class="page-subtitle">Changes published here appear immediately on the public <strong>careers.html</strong> jobs board.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="refreshJobsBtn" style="min-height: 40px;">Refresh List</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-card--blue">
+            <div class="stat-label">Total Jobs</div>
+            <div class="stat-value" id="statTotal">0</div>
+          </div>
+          <div class="stat-card stat-card--emerald">
+            <div class="stat-label">Active / Live</div>
+            <div class="stat-value" id="statActive">0</div>
+          </div>
+          <div class="stat-card stat-card--slate">
+            <div class="stat-label">Closed</div>
+            <div class="stat-value" id="statClosed">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: POST / EDIT JOB FORM -->
+      <section class="ws-section" id="jobFormSection">
+        <div class="ws-subhead">02 / COMPOSER // CREATE OR UPDATE POSITION</div>
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title" id="formHeading">Post a New Job</h2>
+            <span class="mode-pill" id="formModePill">New Opening</span>
+          </div>
+
+          <div class="alert-box alert-error hidden" id="formError" role="alert"></div>
+          <div class="alert-box alert-success hidden" id="formSuccess" role="status"></div>
+
+          <form id="jobForm" novalidate>
+            <input type="hidden" id="editingJobId" value="">
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="jobTitle">Job Title *</label>
+                <input class="form-input" type="text" id="jobTitle" required placeholder="e.g. Senior Java Full-Stack Engineer">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="jobDivision">Division *</label>
+                <select class="form-select" id="jobDivision" required>
+                  <option value="US IT Staffing">US IT Staffing</option>
+                  <option value="US IT Bench Sales">US IT Bench Sales</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Ads &amp; Digital Media">Ads &amp; Digital Media</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="jobLocation">Location *</label>
+                <input class="form-input" type="text" id="jobLocation" required placeholder="e.g. Remote (EST/CST) or Hyderabad">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="jobType">Job Type *</label>
+                <select class="form-select" id="jobType" required>
+                  <option value="Contract / C2C">Contract / C2C</option>
+                  <option value="W-2">W-2</option>
+                  <option value="Full-Time">Full-Time</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="jobExperience">Experience</label>
+                <input class="form-input" type="text" id="jobExperience" placeholder="e.g. 5+ Years">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="jobApplyUrl">Apply Email or Link</label>
+                <input class="form-input" type="text" id="jobApplyUrl" placeholder="e.g. info@tjrtech.in or https://...">
+                <div class="form-hint">Enter an email address or a valid http/https application URL.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="jobSkills">Skills (comma-separated)</label>
+              <input class="form-input" type="text" id="jobSkills" placeholder="e.g. Java, Spring Boot, AWS, React, PostgreSQL">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="jobDescription">Description</label>
+              <textarea class="form-textarea" id="jobDescription" rows="4" placeholder="Summarize responsibilities, core requirements, and engagement details..."></textarea>
+            </div>
+
+            <div class="form-actions-row">
+              <button type="submit" class="btn btn-primary" id="saveJobBtn" style="min-height: 44px;">Publish Job</button>
+              <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="min-height: 44px;" hidden>Cancel Edit</button>
+              <button type="button" class="btn btn-secondary" id="resetFormBtn" style="min-height: 44px;">Clear Form</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MANAGE POSTED JOBS -->
+      <section class="ws-section" id="manageJobsSection">
+        <div class="ws-subhead">03 / DIRECTORY // MANAGE POSTED JOBS</div>
+        <div class="panel-card">
+          <div class="jobs-toolbar">
+            <h2 class="panel-card-title">All Posted Openings</h2>
+            <div class="status-filter-pills" id="statusFilterBar">
+              <button type="button" class="filter-pill active" data-filter="all">All</button>
+              <button type="button" class="filter-pill" data-filter="active">Live</button>
+              <button type="button" class="filter-pill" data-filter="closed">Closed</button>
+            </div>
+          </div>
+
+          <div class="alert-box alert-error hidden" id="listError" role="alert"></div>
+          <div class="admin-jobs-list" id="adminJobsList"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT INSPECTOR PANEL -->
+    <aside class="app-right-panel" id="appRightPanel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-eyebrow">Live Preview</div>
+          <h3 class="panel-title">Card Inspector</h3>
+        </div>
+      </div>
+
+      <div class="inspector-box">
+        <div class="sf-label">How This Job Appears</div>
+        <div class="preview-card" id="livePreviewCard">
+          <div class="admin-job-badges" style="margin-bottom: 0;">
+            <span class="div-badge div-badge--staffing" id="prevDivision">US IT Staffing</span>
+            <span class="meta-badge" id="prevType">Contract / C2C</span>
+          </div>
+          <div class="preview-title" id="prevTitle">Job Title Preview</div>
+          <div class="preview-meta" id="prevMeta">Remote (EST/CST)</div>
+          <div class="preview-chips" id="prevSkills"></div>
+        </div>
+      </div>
+
+      <div class="inspector-box">
+        <div class="sf-label" style="margin-bottom: 0.45rem;">Admin Notes</div>
+        <p style="font-size: 0.81rem; color: var(--secondary-text); line-height: 1.55;">
+          Active jobs marked <strong>Live</strong> are queried directly by <strong>careers.html</strong>. Closing a role hides it from candidates without deleting its details.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="deleteModalTitle">Delete Job Posting?</h3>
+      <p class="modal-desc" id="deleteModalDesc">This will permanently remove this opening from Supabase.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger-solid" id="confirmDeleteBtn">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = 'https://fogbugxgfbwrhkgeqdwz.supabase.co';
+    const SUPABASE_ANON_KEY = 'PASTE_YOUR_ANON_PUBLIC_KEY_HERE';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    (function () {
+      'use strict';
+
+      const isPlaceholderKey = () =>
+        !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes('PASTE_YOUR_ANON');
+
+      // DOM References
+      const loginGate = document.getElementById('loginGate');
+      const appShell = document.getElementById('appShell');
+      const loginForm = document.getElementById('loginForm');
+      const loginEmail = document.getElementById('loginEmail');
+      const loginPassword = document.getElementById('loginPassword');
+      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+      const loginError = document.getElementById('loginError');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const signOutBtn = document.getElementById('signOutBtn');
+      const adminEmailLabel = document.getElementById('adminEmailLabel');
+
+      const statTotal = document.getElementById('statTotal');
+      const statActive = document.getElementById('statActive');
+      const statClosed = document.getElementById('statClosed');
+
+      const jobForm = document.getElementById('jobForm');
+      const editingJobId = document.getElementById('editingJobId');
+      const formHeading = document.getElementById('formHeading');
+      const formModePill = document.getElementById('formModePill');
+      const formError = document.getElementById('formError');
+      const formSuccess = document.getElementById('formSuccess');
+      const saveJobBtn = document.getElementById('saveJobBtn');
+      const cancelEditBtn = document.getElementById('cancelEditBtn');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      const jobTitle = document.getElementById('jobTitle');
+      const jobDivision = document.getElementById('jobDivision');
+      const jobLocation = document.getElementById('jobLocation');
+      const jobType = document.getElementById('jobType');
+      const jobExperience = document.getElementById('jobExperience');
+      const jobApplyUrl = document.getElementById('jobApplyUrl');
+      const jobSkills = document.getElementById('jobSkills');
+      const jobDescription = document.getElementById('jobDescription');
+
+      const adminJobsList = document.getElementById('adminJobsList');
+      const listError = document.getElementById('listError');
+      const refreshJobsBtn = document.getElementById('refreshJobsBtn');
+      const statusFilterBar = document.getElementById('statusFilterBar');
+
+      const deleteModal = document.getElementById('deleteModal');
+      const deleteModalDesc = document.getElementById('deleteModalDesc');
+      const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+      const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+      const prevDivision = document.getElementById('prevDivision');
+      const prevType = document.getElementById('prevType');
+      const prevTitle = document.getElementById('prevTitle');
+      const prevMeta = document.getElementById('prevMeta');
+      const prevSkills = document.getElementById('prevSkills');
+      const livePreviewCard = document.getElementById('livePreviewCard');
+
+      let allJobs = [];
+      let activeFilter = 'all';
+      let pendingDeleteId = null;
+
+      // Right Panel Toggle (baseline; responsive.js upgrades on tablet/mobile)
+      window.toggleRightPanel = function () {
+        appShell.classList.toggle('panel-collapsed');
+      };
+
+      const togglePanelBtn = document.getElementById('togglePanelBtn');
+      if (togglePanelBtn) {
+        togglePanelBtn.addEventListener('click', window.toggleRightPanel);
+      }
+
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', () => {
+          const sidebar = document.getElementById('appSidebar');
+          if (sidebar) sidebar.classList.toggle('mobile-open');
+        });
+      }
+
+      // Show/Hide Password
+      togglePasswordBtn.addEventListener('click', () => {
+        const isHidden = loginPassword.type === 'password';
+        loginPassword.type = isHidden ? 'text' : 'password';
+        togglePasswordBtn.textContent = isHidden ? 'HIDE' : 'SHOW';
+      });
+
+      function showAlert(el, message) {
+        el.textContent = message;
+        el.classList.remove('hidden');
+      }
+
+      function hideAlert(el) {
+        el.textContent = '';
+        el.classList.add('hidden');
+      }
+
+      function divisionMeta(division) {
+        switch (division) {
+          case 'US IT Bench Sales':
+            return { badgeClass: 'div-badge--bench', accent: '#0f766e' };
+          case 'Web Development':
+            return { badgeClass: 'div-badge--web', accent: '#4f46e5' };
+          case 'Ads & Digital Media':
+            return { badgeClass: 'div-badge--media', accent: '#c2410c' };
+          default:
+            return { badgeClass: 'div-badge--staffing', accent: '#1d4ed8' };
+        }
+      }
+
+      function formatDate(isoString) {
+        if (!isoString) return '—';
+        const d = new Date(isoString);
+        if (Number.isNaN(d.getTime())) return '—';
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function sanitizeApplyInput(raw) {
+        const val = (raw || '').trim();
+        if (!val) return { ok: true, value: '' };
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (emailRegex.test(val)) return { ok: true, value: val };
+        if (val.toLowerCase().startsWith('mailto:')) {
+          const emailPart = val.slice(7).split('?')[0].trim();
+          return emailRegex.test(emailPart)
+            ? { ok: true, value: val }
+            : { ok: false, error: 'Please enter a valid email address after mailto:.' };
+        }
+        try {
+          const parsed = new URL(val);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return { ok: true, value: parsed.href };
+          }
+          return { ok: false, error: 'Application links must start with https://, http://, or be an email address.' };
+        } catch {
+          return { ok: false, error: 'Enter a valid email address or full URL starting with https://.' };
+        }
+      }
+
+      // Live Card Preview in Inspector
+      function updatePreview() {
+        const div = jobDivision.value;
+        const meta = divisionMeta(div);
+        livePreviewCard.style.borderTopColor = meta.accent;
+        prevDivision.className = 'div-badge ' + meta.badgeClass;
+        prevDivision.textContent = div;
+        prevType.textContent = jobType.value;
+        prevTitle.textContent = jobTitle.value.trim() || 'Job Title Preview';
+        const parts = [jobLocation.value.trim() || 'Remote (EST/CST)'];
+        if (jobExperience.value.trim()) parts.push(jobExperience.value.trim());
+        prevMeta.textContent = parts.join(' • ');
+
+        prevSkills.innerHTML = '';
+        const skills = (jobSkills.value || '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean)
+          .slice(0, 6);
+        skills.forEach(skill => {
+          const chip = document.createElement('span');
+          chip.className = 'preview-chip';
+          chip.textContent = skill;
+          prevSkills.appendChild(chip);
+        });
+      }
+
+      [jobTitle, jobDivision, jobLocation, jobType, jobExperience, jobSkills].forEach(el => {
+        el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
+      });
+      updatePreview();
+
+      // Auth State Views
+      function showLoginView() {
+        appShell.classList.add('hidden');
+        loginGate.classList.remove('hidden');
+        adminEmailLabel.textContent = '—';
+        allJobs = [];
+      }
+
+      function showDashboardView(user) {
+        loginGate.classList.add('hidden');
+        appShell.classList.remove('hidden');
+        adminEmailLabel.textContent = user && user.email ? user.email : 'Administrator';
+        fetchJobs();
+      }
+
+      // Login Submit
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert(loginError);
+
+        if (isPlaceholderKey()) {
+          showAlert(loginError, 'Supabase anon key is not configured yet. Paste your public anon key into SUPABASE_ANON_KEY at the top of admin.html.');
+          return;
+        }
+
+        const email = loginEmail.value.trim();
+        const password = loginPassword.value;
+        if (!email || !password) {
+          showAlert(loginError, 'Please enter both your email address and password.');
+          return;
+        }
+
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.textContent = 'Signing in...';
+
+        try {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) {
+            showAlert(loginError, error.message || 'Invalid email or password.');
+          } else if (data && data.session) {
+            loginPassword.value = '';
+            showDashboardView(data.session.user);
+          }
+        } catch {
+          showAlert(loginError, 'Unable to reach authentication service. Please check your connection and try again.');
+        } finally {
+          loginSubmitBtn.disabled = false;
+          loginSubmitBtn.textContent = 'Sign In';
+        }
+      });
+
+      // Sign Out
+      signOutBtn.addEventListener('click', async () => {
+        try {
+          await supabaseClient.auth.signOut();
+        } finally {
+          resetForm();
+          showLoginView();
+        }
+      });
+
+      // Fetch Jobs
+      function renderLoading() {
+        adminJobsList.innerHTML = '';
+        for (let i = 0; i < 3; i++) {
+          const sk = document.createElement('div');
+          sk.className = 'skeleton-card';
+          adminJobsList.appendChild(sk);
+        }
+      }
+
+      function updateStats() {
+        const total = allJobs.length;
+        const active = allJobs.filter(j => Boolean(j.is_active)).length;
+        const closed = total - active;
+        statTotal.textContent = String(total);
+        statActive.textContent = String(active);
+        statClosed.textContent = String(closed);
+      }
+
+      function renderJobs() {
+        adminJobsList.innerHTML = '';
+
+        const filtered = allJobs.filter(job => {
+          if (activeFilter === 'active') return Boolean(job.is_active);
+          if (activeFilter === 'closed') return !job.is_active;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          const h4 = document.createElement('h4');
+          h4.textContent = allJobs.length === 0 ? 'No jobs posted yet' : 'No jobs match this status filter';
+          const p = document.createElement('p');
+          p.textContent = allJobs.length === 0
+            ? 'Use the form above to publish your first opening to careers.html.'
+            : 'Switch the filter above to view other job postings.';
+          empty.appendChild(h4);
+          empty.appendChild(p);
+          adminJobsList.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(job => {
+          const isLive = Boolean(job.is_active);
+          const meta = divisionMeta(job.division);
+
+          const card = document.createElement('article');
+          card.className = 'admin-job-card' + (isLive ? '' : ' is-closed');
+          card.style.setProperty('--div-accent', meta.accent);
+
+          const top = document.createElement('div');
+          top.className = 'admin-job-top';
+
+          const info = document.createElement('div');
+          info.className = 'admin-job-info';
+
+          const badges = document.createElement('div');
+          badges.className = 'admin-job-badges';
+
+          const divBadge = document.createElement('span');
+          divBadge.className = 'div-badge ' + meta.badgeClass;
+          divBadge.textContent = job.division || 'General';
+          badges.appendChild(divBadge);
+
+          const statusBadge = document.createElement('span');
+          statusBadge.className = 'status-badge ' + (isLive ? 'status-badge--live' : 'status-badge--closed');
+          statusBadge.textContent = isLive ? 'Live' : 'Closed';
+          badges.appendChild(statusBadge);
+
+          if (job.job_type) {
+            const typeBadge = document.createElement('span');
+            typeBadge.className = 'meta-badge';
+            typeBadge.textContent = job.job_type;
+            badges.appendChild(typeBadge);
+          }
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'admin-job-title';
+          titleEl.textContent = job.title || 'Untitled Role';
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'admin-job-meta';
+
+          const locSpan = document.createElement('span');
+          locSpan.textContent = 'Location: ' + (job.location || '—');
+          metaRow.appendChild(locSpan);
+
+          if (job.experience) {
+            const expSpan = document.createElement('span');
+            expSpan.textContent = 'Experience: ' + job.experience;
+            metaRow.appendChild(expSpan);
+          }
+
+          const dateSpan = document.createElement('span');
+          dateSpan.textContent = 'Posted: ' + formatDate(job.created_at);
+          metaRow.appendChild(dateSpan);
+
+          info.appendChild(badges);
+          info.appendChild(titleEl);
+          info.appendChild(metaRow);
+
+          const actions = document.createElement('div');
+          actions.className = 'admin-job-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-secondary btn-sm';
+          editBtn.textContent = 'Edit';
+          editBtn.addEventListener('click', () => populateFormForEdit(job));
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'btn btn-secondary btn-sm';
+          toggleBtn.textContent = isLive ? 'Close' : 'Reopen';
+          toggleBtn.addEventListener('click', () => toggleJobStatus(job, toggleBtn));
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'btn btn-danger btn-sm';
+          deleteBtn.textContent = 'Delete';
+          deleteBtn.addEventListener('click', () => openDeleteModal(job));
+
+          actions.appendChild(editBtn);
+          actions.appendChild(toggleBtn);
+          actions.appendChild(deleteBtn);
+
+          top.appendChild(info);
+          top.appendChild(actions);
+          card.appendChild(top);
+
+          adminJobsList.appendChild(card);
+        });
+      }
+
+      async function fetchJobs() {
+        hideAlert(listError);
+        renderLoading();
+
+        try {
+          const { data, error } = await supabaseClient
+            .from('jobs')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+          if (error) {
+            showAlert(listError, error.message || 'Failed to load jobs from Supabase.');
+            adminJobsList.innerHTML = '';
+            return;
+          }
+
+          allJobs = Array.isArray(data) ? data : [];
+          updateStats();
+          renderJobs();
+        } catch {
+          showAlert(listError, 'Could not connect to Supabase to fetch jobs.');
+          adminJobsList.innerHTML = '';
+        }
+      }
+
+      // Form Helpers
+      function resetForm() {
+        jobForm.reset();
+        editingJobId.value = '';
+        formHeading.textContent = 'Post a New Job';
+        formModePill.textContent = 'New Opening';
+        formModePill.classList.remove('editing');
+        saveJobBtn.textContent = 'Publish Job';
+        cancelEditBtn.hidden = true;
+        updatePreview();
+      }
+
+      function populateFormForEdit(job) {
+        hideAlert(formError);
+        hideAlert(formSuccess);
+        editingJobId.value = job.id;
+        jobTitle.value = job.title || '';
+        jobDivision.value = job.division || 'US IT Staffing';
+        jobLocation.value = job.location || '';
+        jobType.value = job.job_type || 'Contract / C2C';
+        jobExperience.value = job.experience || '';
+        jobApplyUrl.value = job.apply_url || '';
+        jobSkills.value = job.skills || '';
+        jobDescription.value = job.description || '';
+
+        formHeading.textContent = 'Edit Job Posting';
+        formModePill.textContent = 'Editing';
+        formModePill.classList.add('editing');
+        saveJobBtn.textContent = 'Save Changes';
+        cancelEditBtn.hidden = false;
+        updatePreview();
+
+        document.getElementById('jobFormSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      cancelEditBtn.addEventListener('click', () => {
+        hideAlert(formError);
+        hideAlert(formSuccess);
+        resetForm();
+      });
+
+      resetFormBtn.addEventListener('click', () => {
+        hideAlert(formError);
+        hideAlert(formSuccess);
+        resetForm();
+      });
+
+      // Save (Insert or Update)
+      jobForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert(formError);
+        hideAlert(formSuccess);
+
+        const titleVal = jobTitle.value.trim();
+        const locationVal = jobLocation.value.trim();
+        if (!titleVal || !locationVal) {
+          showAlert(formError, 'Job Title and Location are required.');
+          return;
+        }
+
+        const applyCheck = sanitizeApplyInput(jobApplyUrl.value);
+        if (!applyCheck.ok) {
+          showAlert(formError, applyCheck.error);
+          return;
+        }
+
+        const payload = {
+          title: titleVal,
+          division: jobDivision.value,
+          location: locationVal,
+          job_type: jobType.value,
+          experience: jobExperience.value.trim(),
+          skills: jobSkills.value.trim(),
+          description: jobDescription.value.trim(),
+          apply_url: applyCheck.value
+        };
+
+        const targetId = editingJobId.value.trim();
+        saveJobBtn.disabled = true;
+        saveJobBtn.textContent = targetId ? 'Saving...' : 'Publishing...';
+
+        try {
+          if (targetId) {
+            const { error } = await supabaseClient
+              .from('jobs')
+              .update(payload)
+              .eq('id', targetId);
+            if (error) {
+              showAlert(formError, error.message || 'Could not update this job posting.');
+              return;
+            }
+            showAlert(formSuccess, 'Job posting updated successfully.');
+          } else {
+            const { error } = await supabaseClient
+              .from('jobs')
+              .insert([{ ...payload, is_active: true }]);
+            if (error) {
+              showAlert(formError, error.message || 'Could not publish this job posting.');
+              return;
+            }
+            showAlert(formSuccess, 'New job published and now live on careers.html.');
+          }
+
+          resetForm();
+          await fetchJobs();
+        } catch {
+          showAlert(formError, 'Network error while saving job. Please try again.');
+        } finally {
+          saveJobBtn.disabled = false;
+          saveJobBtn.textContent = editingJobId.value.trim() ? 'Save Changes' : 'Publish Job';
+        }
+      });
+
+      // Toggle Active / Closed
+      async function toggleJobStatus(job, btn) {
+        hideAlert(listError);
+        const nextStatus = !Boolean(job.is_active);
+        btn.disabled = true;
+
+        try {
+          const { error } = await supabaseClient
+            .from('jobs')
+            .update({ is_active: nextStatus })
+            .eq('id', job.id);
+
+          if (error) {
+            showAlert(listError, error.message || 'Could not update job status.');
+            btn.disabled = false;
+            return;
+          }
+          await fetchJobs();
+        } catch {
+          showAlert(listError, 'Network error while updating job status.');
+          btn.disabled = false;
+        }
+      }
+
+      // Delete Confirmation Modal
+      function openDeleteModal(job) {
+        pendingDeleteId = job.id;
+        deleteModalDesc.textContent = 'Permanently delete "' + (job.title || 'this job') + '" from Supabase? This action cannot be undone.';
+        deleteModal.classList.add('open');
+      }
+
+      function closeDeleteModal() {
+        pendingDeleteId = null;
+        deleteModal.classList.remove('open');
+      }
+
+      cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+      deleteModal.addEventListener('click', (e) => {
+        if (e.target === deleteModal) closeDeleteModal();
+      });
+
+      confirmDeleteBtn.addEventListener('click', async () => {
+        if (!pendingDeleteId) return;
+        const targetId = pendingDeleteId;
+        confirmDeleteBtn.disabled = true;
+        confirmDeleteBtn.textContent = 'Deleting...';
+
+        try {
+          const { error } = await supabaseClient
+            .from('jobs')
+            .delete()
+            .eq('id', targetId);
+
+          if (error) {
+            closeDeleteModal();
+            showAlert(listError, error.message || 'Could not delete job posting.');
+            return;
+          }
+
+          if (editingJobId.value === targetId) resetForm();
+          closeDeleteModal();
+          await fetchJobs();
+        } catch {
+          closeDeleteModal();
+          showAlert(listError, 'Network error while deleting job posting.');
+        } finally {
+          confirmDeleteBtn.disabled = false;
+          confirmDeleteBtn.textContent = 'Delete Permanently';
+        }
+      });
+
+      // Status Filters & Refresh
+      statusFilterBar.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          statusFilterBar.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeFilter = pill.getAttribute('data-filter') || 'all';
+          renderJobs();
+        });
+      });
+
+      refreshJobsBtn.addEventListener('click', fetchJobs);
+
+      // Escape closes modal
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && deleteModal.classList.contains('open')) {
+          closeDeleteModal();
+        }
+      });
+
+      // Boot: Check Existing Session
+      supabaseClient.auth.getSession().then(({ data }) => {
+        if (data && data.session) {
+          showDashboardView(data.session.user);
+        } else {
+          showLoginView();
+        }
+      }).catch(() => {
+        showLoginView();
+      });
+
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === 'SIGNED_OUT') {
+          showLoginView();
+        } else if (event === 'TOKEN_REFRESHED' && session) {
+          adminEmailLabel.textContent = session.user.email || 'Administrator';
+        }
+      });
+    })();
+  </script>
+  <script src="/responsive.js"></script>
+</body>
+</html>
