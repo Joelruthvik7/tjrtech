@@ -919,36 +919,47 @@
       }
     }
 
-    /* Cinematic Director Spotlight Card */
-    .director-spotlight-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(245px, 38%) minmax(0, 1fr);
-      gap: 2rem;
-      padding: 1.75rem;
+    /* Light Editorial Director Studio Card */
+    .director-editorial-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 2rem;
       border-radius: 16px;
-      border: 1px solid rgba(251, 146, 60, 0.22);
-      border-top: 3px solid #ea580c;
-      background:
-        radial-gradient(circle at 20% 42%, rgba(234, 88, 12, 0.2) 0%, rgba(59, 130, 246, 0.12) 34%, transparent 66%),
-        linear-gradient(135deg, #0b1120 0%, #111827 65%, #1c1917 100%);
-      box-shadow: 0 22px 46px rgba(15, 23, 42, 0.24), 0 6px 16px rgba(15, 23, 42, 0.12);
-      color: #f8fafc;
+      background: linear-gradient(145deg, #ffffff 0%, #fffaf5 100%);
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #c2410c;
+      border-top: 2px solid #ea580c;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      color: #0f172a;
+      max-width: 100%;
       overflow: hidden;
     }
 
-    .director-portrait-stage {
-      position: relative;
+    .director-editorial-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      min-width: 0;
+    }
+
+    .director-portrait-col {
+      width: 240px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .director-portrait-frame {
       width: 100%;
-      min-height: 360px;
-      height: 100%;
+      aspect-ratio: 4 / 5;
       border-radius: 12px;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(234, 88, 12, 0.18), rgba(15, 23, 42, 0.92) 72%),
-        #0f172a;
-      border: 1px solid rgba(251, 146, 60, 0.28);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+      border: 1.5px solid #fed7aa;
+      background: #fff7ed;
+      box-shadow: 0 8px 20px rgba(194, 65, 12, 0.1);
     }
 
     .director-portrait-img,
@@ -960,92 +971,30 @@
       display: block;
     }
 
-    .director-portrait-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(11, 17, 32, 0.78) 0%, rgba(11, 17, 32, 0.16) 36%, transparent 65%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .director-vf-bracket {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: rgba(251, 146, 60, 0.45);
-      border-style: solid;
-      border-width: 0;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .director-vf-bracket.tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; border-color: rgba(248, 250, 252, 0.42); }
-    .director-vf-bracket.tr { top: 10px; right: 10px; border-top-width: 2px; border-right-width: 2px; border-color: rgba(251, 146, 60, 0.48); }
-    .director-vf-bracket.bl { bottom: 10px; left: 10px; border-bottom-width: 2px; border-left-width: 2px; border-color: rgba(251, 146, 60, 0.48); }
-    .director-vf-bracket.br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; border-color: rgba(248, 250, 252, 0.42); }
-
-    .director-vf-badges {
-      position: absolute;
-      top: 16px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .director-vf-pill {
+    .director-portrait-caption {
       display: inline-flex;
       align-items: center;
-      gap: 0.34rem;
-      padding: 0.22rem 0.52rem;
-      border-radius: 5px;
-      background: rgba(11, 17, 32, 0.76);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      justify-content: center;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
       font-family: var(--tech-font);
-      font-size: 0.62rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #f8fafc;
-      white-space: nowrap;
+      letter-spacing: 0.03em;
+      color: #c2410c;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.25;
     }
 
-    .director-rec-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ef4444;
-      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.32);
-      flex-shrink: 0;
-    }
-
-    .director-vf-caption {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-family: var(--tech-font);
-      font-size: 0.64rem;
-      letter-spacing: 0.08em;
-      color: rgba(248, 250, 252, 0.82);
-      text-transform: uppercase;
-      pointer-events: none;
-    }
-
-    .director-content-stack {
+    .director-details-col {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 1.05rem;
-      min-width: 0;
+      gap: 0.95rem;
     }
 
     .director-top-row {
@@ -1059,16 +1008,15 @@
     .director-eyebrow-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.3rem 0.78rem;
+      padding: 0.28rem 0.72rem;
       border-radius: 999px;
-      background: rgba(234, 88, 12, 0.16);
-      border: 1px solid rgba(251, 146, 60, 0.35);
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
       font-family: var(--tech-font);
       font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #fdba74;
+      letter-spacing: 0.07em;
+      color: #c2410c;
       text-transform: uppercase;
     }
 
@@ -1076,10 +1024,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.58rem 1.15rem;
+      padding: 0.56rem 1.15rem;
       border-radius: 8px;
-      border: 1px solid rgba(251, 146, 60, 0.4);
+      border: 1px solid #c2410c;
       background: #c2410c;
       color: #ffffff;
       font-family: var(--app-font);
@@ -1087,22 +1034,23 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(194, 65, 12, 0.3);
-      transition: transform 0.2s var(--ease-bounce), background-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(194, 65, 12, 0.2);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .director-commission-btn:hover {
-      background: #ea580c;
+      background: #9a3412;
+      border-color: #9a3412;
       transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.36);
+      box-shadow: 0 8px 18px rgba(194, 65, 12, 0.24);
     }
 
     .director-name {
-      font-size: clamp(1.75rem, 2.7vw, 2.3rem);
+      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
       font-weight: 800;
-      color: #f8fafc;
+      color: #0f172a;
       letter-spacing: -0.02em;
-      line-height: 1.1;
+      line-height: 1.15;
       margin: 0;
     }
 
@@ -1110,175 +1058,129 @@
       font-family: var(--tech-font);
       font-size: 0.78rem;
       font-weight: 700;
-      color: #fb923c;
-      letter-spacing: 0.05em;
+      color: #c2410c;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      line-height: 1.4;
-      margin-top: 0.32rem;
+      line-height: 1.45;
+      margin-top: 0.3rem;
     }
 
     .director-bio {
-      font-size: 0.93rem;
-      line-height: 1.68;
-      color: #cbd5e1;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #475569;
       margin: 0;
     }
 
     .director-quote-box {
       margin: 0;
       padding: 0.95rem 1.2rem;
-      border-left: 3.5px solid #ea580c;
+      border-left: 3.5px solid #c2410c;
       border-radius: 0 10px 10px 0;
-      background: rgba(255, 255, 255, 0.045);
-      border-top: 1px solid rgba(251, 146, 60, 0.14);
-      border-right: 1px solid rgba(251, 146, 60, 0.14);
-      border-bottom: 1px solid rgba(251, 146, 60, 0.14);
-      font-size: 1.02rem;
+      background: #fff7ed;
+      border-top: 1px solid #fed7aa;
+      border-right: 1px solid #fed7aa;
+      border-bottom: 1px solid #fed7aa;
+      font-size: 1rem;
       font-weight: 600;
-      color: #f8fafc;
+      color: #1e293b;
       line-height: 1.5;
     }
 
-    .director-timeline-strip {
+    .director-disciplines-footer {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      padding: 0.85rem 1rem;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(251, 146, 60, 0.2);
+      gap: 0.9rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e2e8f0;
+      width: 100%;
     }
 
-    .director-timeline-header {
+    .director-core-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      width: 100%;
+    }
+
+    .director-core-tag {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .director-timeline-label {
-      font-family: var(--tech-font);
-      font-size: 0.64rem;
+      gap: 0.55rem;
+      padding: 0.68rem 0.95rem;
+      border-radius: 9px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #fdba74;
-      text-transform: uppercase;
+      color: #9a3412;
+      line-height: 1.3;
+      white-space: normal;
+      overflow-wrap: break-word;
     }
 
-    .director-waveform {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      height: 16px;
+    .director-core-tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ea580c;
       flex-shrink: 0;
     }
 
-    .director-waveform span {
-      display: block;
-      width: 2.5px;
-      border-radius: 2px;
-      background: linear-gradient(to top, #c2410c, #fb923c);
-      animation: directorWave 1.8s ease-in-out infinite;
-    }
-    .director-waveform span:nth-child(1) { height: 6px; animation-delay: 0s; }
-    .director-waveform span:nth-child(2) { height: 12px; animation-delay: 0.15s; }
-    .director-waveform span:nth-child(3) { height: 8px; animation-delay: 0.3s; }
-    .director-waveform span:nth-child(4) { height: 15px; animation-delay: 0.45s; }
-    .director-waveform span:nth-child(5) { height: 10px; animation-delay: 0.6s; }
-    .director-waveform span:nth-child(6) { height: 14px; animation-delay: 0.75s; }
-    .director-waveform span:nth-child(7) { height: 7px; animation-delay: 0.9s; }
-    .director-waveform span:nth-child(8) { height: 13px; animation-delay: 1.05s; }
-    .director-waveform span:nth-child(9) { height: 9px; animation-delay: 1.2s; }
-    .director-waveform span:nth-child(10) { height: 15px; animation-delay: 1.35s; }
-    .director-waveform span:nth-child(11) { height: 6px; animation-delay: 1.5s; }
-    .director-waveform span:nth-child(12) { height: 11px; animation-delay: 1.65s; }
-
-    @keyframes directorWave {
-      0%, 100% { transform: scaleY(0.7); opacity: 0.72; }
-      50% { transform: scaleY(1); opacity: 1; }
-    }
-
-    .director-tracks-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.5rem;
-    }
-
-    .director-track-item {
-      padding: 0.46rem 0.58rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-left: 2.5px solid #ea580c;
-      font-family: var(--tech-font);
-      font-size: 0.67rem;
-      font-weight: 700;
-      color: #f1f5f9;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .director-track-item span {
-      color: #fb923c;
-      margin-right: 0.25rem;
-    }
-
-    .director-skill-pills {
+    .director-secondary-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.5rem;
+      width: 100%;
     }
 
-    .director-skill-pill {
-      padding: 0.26rem 0.66rem;
+    .director-secondary-pill {
+      padding: 0.32rem 0.78rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(251, 146, 60, 0.25);
-      font-size: 0.73rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 0.76rem;
       font-weight: 500;
-      color: #e2e8f0;
-      line-height: 1.3;
-    }
-
-    @media (max-width: 1180px) {
-      .director-tracks-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      color: #475569;
+      line-height: 1.35;
+      white-space: normal;
     }
 
     @media (max-width: 900px) {
-      .director-spotlight-card {
-        grid-template-columns: 1fr;
-        gap: 1.4rem;
-        padding: 1.35rem;
+      .director-editorial-card {
+        padding: 1.5rem;
+        gap: 1.35rem;
       }
 
-      .director-portrait-stage {
-        min-height: 300px;
-        height: 320px;
-        max-height: 340px;
+      .director-editorial-main {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.35rem;
       }
 
-      .director-tracks-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .director-portrait-col {
+        width: 100%;
+        max-width: 240px;
+      }
+
+      .director-details-col {
+        width: 100%;
       }
     }
 
     @media (max-width: 640px) {
-      .director-spotlight-card {
-        padding: 1.1rem;
-        gap: 1.15rem;
+      .director-editorial-card {
+        padding: 1.2rem;
       }
 
-      .director-portrait-stage {
-        min-height: 300px;
-        height: 310px;
+      .director-top-row {
+        flex-direction: column;
+        align-items: stretch;
       }
 
-      .director-vf-pill {
-        font-size: 0.58rem;
-        padding: 0.2rem 0.44rem;
+      .director-eyebrow-pill {
+        align-self: flex-start;
       }
 
       .director-commission-btn {
@@ -1286,25 +1188,13 @@
         min-height: 44px;
       }
 
+      .director-core-grid {
+        grid-template-columns: 1fr;
+      }
+
       .director-quote-box {
         font-size: 0.94rem;
         padding: 0.85rem 1rem;
-      }
-
-      .director-tracks-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 0.42rem;
-      }
-
-      .director-track-item {
-        font-size: 0.63rem;
-        padding: 0.44rem 0.5rem;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .director-tracks-grid {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -2630,78 +2520,53 @@
       <!-- ==================== 08. CREATIVE DIRECTION & LEADERSHIP ==================== -->
       <section class="ws-section" id="leadership-profile">
         <div class="ws-subhead-bar">07 / GOVERNANCE // CREATIVE DIRECTION</div>
-        <div class="director-spotlight-card">
-          <!-- Left Column: Cinematic Portrait Frame with Viewfinder Overlays -->
-          <div class="director-portrait-stage">
-            <img src="images/jobraul.png" alt="Thummala Job Rahul" class="director-portrait-img">
-            <div class="director-portrait-scrim" aria-hidden="true"></div>
-            <span class="director-vf-bracket tl" aria-hidden="true"></span>
-            <span class="director-vf-bracket tr" aria-hidden="true"></span>
-            <span class="director-vf-bracket bl" aria-hidden="true"></span>
-            <span class="director-vf-bracket br" aria-hidden="true"></span>
-
-            <div class="director-vf-badges">
-              <span class="director-vf-pill">
-                <span class="director-rec-dot" aria-hidden="true"></span>
-                <span>REC &bull; 4K HDR</span>
-              </span>
-              <span class="director-vf-pill">DOP &bull; EDIT &bull; MUSIC</span>
+        <div class="director-editorial-card">
+          <div class="director-editorial-main">
+            <!-- Left Column: Clean Portrait Frame + Caption -->
+            <div class="director-portrait-col">
+              <div class="director-portrait-frame">
+                <img src="images/jobraul.png" alt="Thummala Job Rahul" class="director-portrait-img">
+              </div>
+              <span class="director-portrait-caption">5+ Yrs Media &amp; Teaching</span>
             </div>
 
-            <div class="director-vf-caption">
-              <span>TJR MEDIA</span>
-              <span>DIRECTOR CUT</span>
+            <!-- Right Column: Editorial Bio Stack -->
+            <div class="director-details-col">
+              <div class="director-top-row">
+                <span class="director-eyebrow-pill">EXECUTIVE LEADERSHIP</span>
+                <button type="button" class="director-commission-btn" onclick="openMediaBriefModal()">Commission Studio</button>
+              </div>
+
+              <div>
+                <h2 class="director-name">THUMMALA JOB RAHUL</h2>
+                <div class="director-role">
+                  DIRECTOR &mdash; ADS &amp; DIGITAL MEDIA (TJR MEDIA) &bull; DOP, EDITOR &amp; MUSIC
+                </div>
+              </div>
+
+              <p class="director-bio">
+                Thummala Job Rahul leads creative production and visual execution at TJR Media, bringing a multi-talented background as a cinematographer (DOP), cameraman, video editor, and music contributor across every video featured on this page. Alongside his media craft, he is a Biology and Computer Science educator with 5+ years of teaching experience combined with hands-on video shooting, editing, and post-production.
+              </p>
+
+              <blockquote class="director-quote-box">
+                Educating with clarity. Capturing with vision. Editing with rhythm.
+              </blockquote>
             </div>
           </div>
 
-          <!-- Right Column: Director Details & Multi-Craft Timeline -->
-          <div class="director-content-stack">
-            <div class="director-top-row">
-              <span class="director-eyebrow-pill">EXECUTIVE LEADERSHIP</span>
-              <button type="button" class="director-commission-btn" onclick="openMediaBriefModal()">Commission Studio</button>
+          <!-- Full-Width Clean Discipline Tags (Zero Truncation) -->
+          <div class="director-disciplines-footer">
+            <div class="director-core-grid">
+              <div class="director-core-tag">Cinematography (DOP)</div>
+              <div class="director-core-tag">Cameraman &amp; Lighting</div>
+              <div class="director-core-tag">Video Editing &amp; Color</div>
+              <div class="director-core-tag">Music &amp; Sound</div>
             </div>
-
-            <div>
-              <h2 class="director-name">THUMMALA JOB RAHUL</h2>
-              <div class="director-role">
-                DIRECTOR &mdash; ADS &amp; DIGITAL MEDIA (TJR MEDIA) &bull; DOP, EDITOR &amp; MUSIC
-              </div>
-            </div>
-
-            <p class="director-bio">
-              Thummala Job Rahul leads creative production and visual execution at TJR Media, bringing a multi-talented background as a cinematographer (DOP), cameraman, video editor, and music contributor across every video featured on this page. Alongside his media craft, he is a Biology and Computer Science educator with 5+ years of teaching experience combined with hands-on video shooting, editing, and post-production.
-            </p>
-
-            <blockquote class="director-quote-box">
-              Educating with clarity. Capturing with vision. Editing with rhythm.
-            </blockquote>
-
-            <div class="director-timeline-strip" aria-label="Core production disciplines">
-              <div class="director-timeline-header">
-                <span class="director-timeline-label">Multi-Discipline Production Track</span>
-                <div class="director-waveform" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span>
-                  <span></span><span></span><span></span><span></span>
-                  <span></span><span></span><span></span><span></span>
-                </div>
-              </div>
-              <div class="director-tracks-grid">
-                <div class="director-track-item"><span>01</span>DOP / Camera</div>
-                <div class="director-track-item"><span>02</span>Video Editing</div>
-                <div class="director-track-item"><span>03</span>Music &amp; Sound</div>
-                <div class="director-track-item"><span>04</span>Educator (5+ Yrs)</div>
-              </div>
-            </div>
-
-            <div class="director-skill-pills">
-              <span class="director-skill-pill">Director &mdash; Ads &amp; Digital Media</span>
-              <span class="director-skill-pill">Cinematography (DOP)</span>
-              <span class="director-skill-pill">Cameraman</span>
-              <span class="director-skill-pill">Video Editing</span>
-              <span class="director-skill-pill">Music &amp; Sound</span>
-              <span class="director-skill-pill">Biology &amp; Computer Educator (5+ Yrs)</span>
-              <span class="director-skill-pill">Visual Storytelling</span>
-              <span class="director-skill-pill">Post-Production</span>
+            <div class="director-secondary-pills">
+              <span class="director-secondary-pill">Director &mdash; Ads &amp; Digital Media</span>
+              <span class="director-secondary-pill">Biology &amp; Computer Educator (5+ Yrs)</span>
+              <span class="director-secondary-pill">Visual Storytelling</span>
+              <span class="director-secondary-pill">Post-Production</span>
             </div>
           </div>
         </div>
